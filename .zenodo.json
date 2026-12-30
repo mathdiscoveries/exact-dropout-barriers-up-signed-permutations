@@ -1,0 +1,209 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Exact dropout barriers up to signed permutations",
+  "description": "A real deep linear network with L≥2 hidden layers of widths n_j≥2 learns the identity map of ℝ^d, d≥2, under random masks of its hidden units. The masks of different layers are independent, and the entries within layer j are pairwise uncorrelated with mean one and variance a_j>0. R is the expected squared Frobenius error. For any two weight tuples W and W′, the package determines the least maximum of R along a continuous path from W to a hidden signed permutation of W′. It is attained, and it is the largest of R(W), R(W′) and those explicit barriers H_k, 2≤k≤min(d,n_1,…,n_L), with ∑_j a_j/(2n_j/k+a_j)<1 whose singular value tests differ after any sequential repair of zero hidden rows. The package also describes the components of every sublevel set modulo hidden signed permutations by a graph on the ranks, and determines the least maximum of R along paths between two explicit families of different rank. Lean proves all 10 compared statements without an external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/exact-dropout-barriers-up-signed-permutations",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "deep linear networks",
+    "dropout",
+    "loss landscape",
+    "mode connectivity",
+    "tight frames",
+    "cs.LG",
+    "math.OC",
+    "MSC 2020: 68T07",
+    "MSC 2020: 15A18",
+    "MSC 2020: 42C15",
+    "MSC 2020: 54D05"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25805947",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/exact-dropout-barriers-up-signed-permutations",
+      "relation": "isSupplementTo",
+      "resource_type": "other",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1073/pnas.35.11.652",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2372705",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/16M1068773",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1106.0921",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1905.11887",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1806.09777",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://www.cs.jhu.edu/~raman/Publications_files/poorya_thesis.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2202.04777",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2003.03397",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1710.05092",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1910.14186",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2012.01978",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1906.06247",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1901.07417",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2506.20344",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2107.13289",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1910.01671",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1901.08168",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2608.06597",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2612.27377",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1103/PhysRevResearch.5.043243",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2209.04836",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2411.09807",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2412.13321",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.17120",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.26671",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1804.05899",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2309.11596",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.17203",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.03004",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1912.10095",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2505.23681",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}

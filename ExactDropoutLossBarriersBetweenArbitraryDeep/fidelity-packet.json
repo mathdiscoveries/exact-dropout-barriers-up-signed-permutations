@@ -1,0 +1,820 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry",
+      "type": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network → Type",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) =>\n  (j : Fin N.L) → Equiv.Perm (Fin (N.n j)) × (Fin (N.n j) → ℤˣ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) → ℕ → ℝ → (Fin N.L → ℝ) → (Fin N.L → ℝ) → Prop",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) (z : ℝ) (b t : Fin N.L → ℝ) =>\n  ∀ (j : Fin N.L),\n    0 ≤ t j ∧ t j ≤ b j ∧ (↑k - 1) * b j + t j = ↑(N.n j) ∧ t j * (t j + N.a j) = z * (b j * (b j + N.a j))",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) (z : ℝ) (b t : Fin N.L → ℝ) =>\n  ∀ (j : Fin N.L),\n    0 ≤ t j ∧ t j ≤ b j ∧ ((↑k : ℝ) - 1) * b j + t j = (↑(N.n j) : ℝ) ∧ t j * (t j + N.a j) = z * (b j * (b j + N.a j))"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "isProbabilityMeasure",
+              "type": "MeasureTheory.IsProbabilityMeasure μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "measurable",
+              "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), Measurable fun (ω : Ω) => ξ j ω i"
+            },
+            {
+              "binder": "explicit",
+              "name": "entries_independent",
+              "type": "ProbabilityTheory.iIndepFun (fun (e : (j : Fin N.L) × Fin (N.n j)) (ω : Ω) => ξ e.fst ω e.snd) μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "probability_kept",
+              "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), μ {ω : Ω | ξ j ω i = 1 + N.a j} = ENNReal.ofReal (1 / (1 + N.a j))",
+              "type_typed": "∀ (j : Fin N.L) (i : Fin (N.n j)), (μ : Set Ω → ENNReal) {ω : Ω | ξ j ω i = 1 + N.a j} = ENNReal.ofReal (1 / (1 + N.a j))"
+            },
+            {
+              "binder": "explicit",
+              "name": "probability_zero",
+              "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), μ {ω : Ω | ξ j ω i = 0} = ENNReal.ofReal (N.a j / (1 + N.a j))",
+              "type_typed": "∀ (j : Fin N.L) (i : Fin (N.n j)), (μ : Set Ω → ENNReal) {ω : Ω | ξ j ω i = 0} = ENNReal.ofReal (N.a j / (1 + N.a j))"
+            }
+          ],
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.mk",
+          "type": "∀ {N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network} {Ω : Type u} [inst : MeasurableSpace Ω]\n  {μ : MeasureTheory.Measure Ω} {ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ},\n  MeasureTheory.IsProbabilityMeasure μ →\n    (∀ (j : Fin N.L) (i : Fin (N.n j)), Measurable fun (ω : Ω) => ξ j ω i) →\n      ProbabilityTheory.iIndepFun (fun (e : (j : Fin N.L) × Fin (N.n j)) (ω : Ω) => ξ e.fst ω e.snd) μ →\n        (∀ (j : Fin N.L) (i : Fin (N.n j)), μ {ω : Ω | ξ j ω i = 1 + N.a j} = ENNReal.ofReal (1 / (1 + N.a j))) →\n          (∀ (j : Fin N.L) (i : Fin (N.n j)), μ {ω : Ω | ξ j ω i = 0} = ENNReal.ofReal (N.a j / (1 + N.a j))) →\n            ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily N μ ξ"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "isProbabilityMeasure",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.isProbabilityMeasure",
+          "type": "MeasureTheory.IsProbabilityMeasure μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "measurable",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.measurable",
+          "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), Measurable fun (ω : Ω) => ξ j ω i"
+        },
+        {
+          "binder": "explicit",
+          "name": "entries_independent",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.entries_independent",
+          "type": "ProbabilityTheory.iIndepFun (fun (e : (j : Fin N.L) × Fin (N.n j)) (ω : Ω) => ξ e.fst ω e.snd) μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "probability_kept",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.probability_kept",
+          "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), μ {ω : Ω | ξ j ω i = 1 + N.a j} = ENNReal.ofReal (1 / (1 + N.a j))",
+          "type_typed": "∀ (j : Fin N.L) (i : Fin (N.n j)), (μ : Set Ω → ENNReal) {ω : Ω | ξ j ω i = 1 + N.a j} = ENNReal.ofReal (1 / (1 + N.a j))"
+        },
+        {
+          "binder": "explicit",
+          "name": "probability_zero",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.probability_zero",
+          "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), μ {ω : Ω | ξ j ω i = 0} = ENNReal.ofReal (N.a j / (1 + N.a j))",
+          "type_typed": "∀ (j : Fin N.L) (i : Fin (N.n j)), (μ : Set Ω → ENNReal) {ω : Ω | ξ j ω i = 0} = ENNReal.ofReal (N.a j / (1 + N.a j))"
+        }
+      ],
+      "kind": "structure",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  {Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → ((j : Fin N.L) → Ω → Fin (N.n j) → ℝ) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsLive",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → Prop",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network)\n    (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) =>\n  ∀ (j : Fin N.L) (i : Fin (N.dim j.succ)), W.1 j i ≠ 0"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "isProbabilityMeasure",
+              "type": "MeasureTheory.IsProbabilityMeasure μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "layers_independent",
+              "type": "ProbabilityTheory.iIndepFun ξ μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "square_integrable",
+              "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), MeasureTheory.MemLp (fun (ω : Ω) => ξ j ω i) 2 μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "mean_one",
+              "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), ∫ (ω : Ω), ξ j ω i ∂μ = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "variance",
+              "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), ∫ (ω : Ω), (ξ j ω i - 1) ^ 2 ∂μ = N.a j"
+            },
+            {
+              "binder": "explicit",
+              "name": "uncorrelated",
+              "type": "∀ (j : Fin N.L) (i i' : Fin (N.n j)), i ≠ i' → ∫ (ω : Ω), (ξ j ω i - 1) * (ξ j ω i' - 1) ∂μ = 0"
+            }
+          ],
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.mk",
+          "type": "∀ {N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network} {Ω : Type u} [inst : MeasurableSpace Ω]\n  {μ : MeasureTheory.Measure Ω} {ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ},\n  MeasureTheory.IsProbabilityMeasure μ →\n    ProbabilityTheory.iIndepFun ξ μ →\n      (∀ (j : Fin N.L) (i : Fin (N.n j)), MeasureTheory.MemLp (fun (ω : Ω) => ξ j ω i) 2 μ) →\n        (∀ (j : Fin N.L) (i : Fin (N.n j)), ∫ (ω : Ω), ξ j ω i ∂μ = 1) →\n          (∀ (j : Fin N.L) (i : Fin (N.n j)), ∫ (ω : Ω), (ξ j ω i - 1) ^ 2 ∂μ = N.a j) →\n            (∀ (j : Fin N.L) (i i' : Fin (N.n j)), i ≠ i' → ∫ (ω : Ω), (ξ j ω i - 1) * (ξ j ω i' - 1) ∂μ = 0) →\n              ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "isProbabilityMeasure",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.isProbabilityMeasure",
+          "type": "MeasureTheory.IsProbabilityMeasure μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "layers_independent",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.layers_independent",
+          "type": "ProbabilityTheory.iIndepFun ξ μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "square_integrable",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.square_integrable",
+          "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), MeasureTheory.MemLp (fun (ω : Ω) => ξ j ω i) 2 μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "mean_one",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.mean_one",
+          "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), ∫ (ω : Ω), ξ j ω i ∂μ = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "variance",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.variance",
+          "type": "∀ (j : Fin N.L) (i : Fin (N.n j)), ∫ (ω : Ω), (ξ j ω i - 1) ^ 2 ∂μ = N.a j"
+        },
+        {
+          "binder": "explicit",
+          "name": "uncorrelated",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.uncorrelated",
+          "type": "∀ (j : Fin N.L) (i i' : Fin (N.n j)), i ≠ i' → ∫ (ω : Ω), (ξ j ω i - 1) * (ξ j ω i' - 1) ∂μ = 0"
+        }
+      ],
+      "kind": "structure",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  {Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → ((j : Fin N.L) → Ω → Fin (N.n j) → ℝ) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  {Ω : Type u} →\n    [inst : MeasurableSpace Ω] →\n      MeasureTheory.Measure Ω →\n        ((j : Fin N.L) → Ω → Fin (N.n j) → ℝ) →\n          {W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N} → Path W W' → ℝ → Prop",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ)\n    {W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N} (γ : Path W W') (x : ℝ) =>\n  IsGreatest (Set.range fun (s : ↑unitInterval) => ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ (γ s)) x",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ)\n    {W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N} (γ : Path W W') (x : ℝ) =>\n  IsGreatest\n    (Set.range fun (s : (↑unitInterval : Type)) =>\n      ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ\n        ((γ : (↑unitInterval : Type) → ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) s))\n    x"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → Prop",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network)\n    (W V : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) =>\n  ∃ (X : Fin (N.L + 1) → ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N),\n    X 0 = W ∧\n      X (Fin.last N.L) = V ∧\n        ∀ (j : Fin N.L), ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepairStep N j (X j.castSucc) (X j.succ)"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepairStep",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  Fin N.L →\n    ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N →\n      ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → Prop",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (j : Fin N.L)\n    (X Y : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) =>\n  (∀ (i : Fin (N.dim j.succ)), (X.1 j i ≠ 0 → Y.1 j i = X.1 j i) ∧ (X.1 j i = 0 → Y.1 j i ≠ 0)) ∧\n    (∀ (l : Fin N.L),\n        l ≠ j →\n          ∀ (i : Fin (N.dim l.succ)) (k : Fin (N.dim l.castSucc)),\n            (l.castSucc = j.succ ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.IsZeroUnit N X l.castSucc k →\n                Y.1 l i k = 0) ∧\n              (¬(l.castSucc = j.succ ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.IsZeroUnit N X l.castSucc k) →\n                Y.1 l i k = X.1 l i k)) ∧\n      ∀ (i : Fin N.d) (k : Fin (N.dim (Fin.last N.L))),\n        (Fin.last N.L = j.succ ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.IsZeroUnit N X (Fin.last N.L) k →\n            Y.2 i k = 0) ∧\n          (¬(Fin.last N.L = j.succ ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.IsZeroUnit N X (Fin.last N.L) k) →\n            Y.2 i k = X.2 i k)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsZeroUnit.eq_1",
+          "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (m : Fin (N.L + 1)), ExactDropoutLossBarriersBetweenArbitraryDeep.IsZeroUnit N W m = Fin.cases (motive := fun (m : Fin (N.L + 1)) => Fin (N.dim m) → Prop) (fun (x : Fin (N.dim 0)) => False) (fun (j : Fin N.L) (i : Fin (N.dim j.succ)) => W.1 j i = 0) m"
+        }
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsZeroUnit",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → (m : Fin (N.L + 1)) → Fin (N.dim m) → Prop",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network)\n    (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (m : Fin (N.L + 1)) =>\n  Fin.cases (motive := fun (m : Fin (N.L + 1)) => Fin (N.dim m) → Prop) (fun (x : Fin (N.dim 0)) => False)\n    (fun (j : Fin N.L) (i : Fin (N.dim j.succ)) => W.1 j i = 0) m"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  {Ω : Type u} →\n    [inst : MeasurableSpace Ω] →\n      MeasureTheory.Measure Ω →\n        ((j : Fin N.L) → Ω → Fin (N.n j) → ℝ) →\n          ℝ →\n            ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N →\n              ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → Prop",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (h : ℝ)\n    (W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) =>\n  ∃ (P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N) (γ :\n    Path W (ExactDropoutLossBarriersBetweenArbitraryDeep.act N P W')),\n    ∀ (s : ↑unitInterval), ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ (γ s) ≤ h",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (h : ℝ)\n    (W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) =>\n  ∃ (P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N) (γ :\n    Path W (ExactDropoutLossBarriersBetweenArbitraryDeep.act N P W')),\n    ∀ (s : (↑unitInterval : Type)),\n      ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ\n          ((γ : (↑unitInterval : Type) → ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) s) ≤\n        h"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "L",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "d",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "n",
+              "type": "Fin L → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "Fin L → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "two_le_L",
+              "type": "2 ≤ L"
+            },
+            {
+              "binder": "explicit",
+              "name": "two_le_d",
+              "type": "2 ≤ d"
+            },
+            {
+              "binder": "explicit",
+              "name": "two_le_n",
+              "type": "∀ (j : Fin L), 2 ≤ n j"
+            },
+            {
+              "binder": "explicit",
+              "name": "a_pos",
+              "type": "∀ (j : Fin L), 0 < a j"
+            }
+          ],
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.mk",
+          "type": "(L d : ℕ) →\n  (n : Fin L → ℕ) →\n    (a : Fin L → ℝ) →\n      2 ≤ L →\n        2 ≤ d →\n          (∀ (j : Fin L), 2 ≤ n j) → (∀ (j : Fin L), 0 < a j) → ExactDropoutLossBarriersBetweenArbitraryDeep.Network"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "L",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.L",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "d",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.d",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "n",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.n",
+          "type": "Fin L → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "a",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.a",
+          "type": "Fin L → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "two_le_L",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.two_le_L",
+          "type": "2 ≤ L"
+        },
+        {
+          "binder": "explicit",
+          "name": "two_le_d",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.two_le_d",
+          "type": "2 ≤ d"
+        },
+        {
+          "binder": "explicit",
+          "name": "two_le_n",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.two_le_n",
+          "type": "∀ (j : Fin L), 2 ≤ n j"
+        },
+        {
+          "binder": "explicit",
+          "name": "a_pos",
+          "projection": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.a_pos",
+          "type": "∀ (j : Fin L), 0 < a j"
+        }
+      ],
+      "kind": "structure",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.dim",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) → Fin (N.L + 1) → ℕ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) => Fin.cons N.d N.n"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex",
+      "type": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network → ℝ → Type",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (h : ℝ) =>\n  { r : ℕ //\n    1 ≤ r ∧\n      r ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N ∧\n        ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N r ≤ h }"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  {Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → ((j : Fin N.L) → Ω → Fin (N.n j) → ℝ) → ℝ → Type",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (h : ℝ) =>\n  { W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N //\n    ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W ≤ h }"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.SublevelComponents",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  {Ω : Type u} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → ((j : Fin N.L) → Ω → Fin (N.n j) → ℝ) → ℝ → Type",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (h : ℝ) =>\n  Quot fun (W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h) =>\n    ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm N μ ξ h ↑W ↑W'",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (h : ℝ) =>\n  Quot fun (W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h) =>\n    ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm N μ ξ h\n      (↑W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N)\n      (↑W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N)"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ℕ → ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → Prop",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ)\n    (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) =>\n  ∑ j : Fin N.L,\n      ExactDropoutLossBarriersBetweenArbitraryDeep.price N k j *\n        ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint N k j <\n    ∑ j : Fin N.L,\n      ExactDropoutLossBarriersBetweenArbitraryDeep.price N k j *\n        ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector N k W j"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.Weights",
+      "type": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network → Type",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) =>\n  ((j : Fin N.L) → Matrix (Fin (N.dim j.succ)) (Fin (N.dim j.castSucc)) ℝ) ×\n    Matrix (Fin N.d) (Fin (N.dim (Fin.last N.L))) ℝ"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.act",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N →\n    ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network)\n    (P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N)\n    (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) =>\n  (fun (j : Fin N.L) =>\n    ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix N P j.succ * W.1 j *\n      (ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix N P j.castSucc).transpose,\n    W.2 * (ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix N P (Fin.last N.L)).transpose)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.allocation.eq_1",
+          "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) (z : ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z = Classical.epsilon fun (q : (Fin N.L → ℝ) × (Fin N.L → ℝ)) => ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation N k z q.1 q.2"
+        }
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.allocation",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) → ℕ → ℝ → (Fin N.L → ℝ) × (Fin N.L → ℝ)",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) (z : ℝ) =>\n  Classical.epsilon fun (q : (Fin N.L → ℝ) × (Fin N.L → ℝ)) =>\n    ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation N k z q.1 q.2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier",
+      "type": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network → ℕ → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) =>\n  ↑N.d - sInf (ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain N k '' Set.Icc 0 1)",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) =>\n  (↑N.d : ℝ) - sInf (ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain N k '' Set.Icc 0 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot.eq_1",
+          "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (j : Fin (N.L + 1)), ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot N W j = Fin.induction 1 (fun (j : Fin N.L) (K : Matrix (Fin (N.dim j.castSucc)) (Fin (N.dim j.castSucc)) ℝ) => Matrix.diagonal (ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm (W.1 j * K)) * CFC.sqrt (ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows (W.1 j * K) * (ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows (W.1 j * K)).transpose + N.a j • 1)) j"
+        }
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N →\n    (j : Fin (N.L + 1)) → Matrix (Fin (N.dim j)) (Fin (N.dim j)) ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network)\n    (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (j : Fin (N.L + 1)) =>\n  Fin.induction 1\n    (fun (j : Fin N.L) (K : Matrix (Fin (N.dim j.castSucc)) (Fin (N.dim j.castSucc)) ℝ) =>\n      Matrix.diagonal (ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm (W.1 j * K)) *\n        CFC.sqrt\n          (ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows (W.1 j * K) *\n              (ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows (W.1 j * K)).transpose +\n            N.a j • 1))\n    j"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter",
+      "type": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network → ℕ → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) =>\n  Classical.epsilon fun (z : ℝ) =>\n    z ∈ Set.Ioo 0 1 ∧\n      ExactDropoutLossBarriersBetweenArbitraryDeep.gain N\n          (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).2 =\n        z *\n          ExactDropoutLossBarriersBetweenArbitraryDeep.gain N\n            (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).1"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) → ℕ → Fin N.L → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) =>\n  (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k\n      (ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter N k)).2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain",
+      "type": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network → ℕ → ℝ → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) (z : ℝ) =>\n  (↑k - 1) *\n      ExactDropoutLossBarriersBetweenArbitraryDeep.gain N\n        (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).1 +\n    ExactDropoutLossBarriersBetweenArbitraryDeep.gain N\n      (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).2",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) (z : ℝ) =>\n  ((↑k : ℝ) - 1) *\n      ExactDropoutLossBarriersBetweenArbitraryDeep.gain N\n        (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).1 +\n    ExactDropoutLossBarriersBetweenArbitraryDeep.gain N\n      (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).2"
+    },
+    {
+      "equations": [
+        {
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork.eq_1",
+          "statement": "ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork = { L := 2, d := 4, n := fun (x : Fin 2) => 4, a := fun (x : Fin 2) => 2, two_le_L := ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork._proof_1, two_le_d := ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork._proof_2, two_le_n := ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork._proof_3, a_pos := ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork._proof_4 }"
+        }
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork",
+      "type": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network",
+      "value": "{ L := 2, d := 4, n := fun (x : Fin 2) => 4, a := fun (x : Fin 2) => 2,\n  two_le_L := ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork._proof_1,\n  two_le_d := ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork._proof_2,\n  two_le_n := ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork._proof_3,\n  a_pos := ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork._proof_4 }"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.gain",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) → (Fin N.L → ℝ) → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (x : Fin N.L → ℝ) => ∏ j : Fin N.L, x j / (x j + N.a j)"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.loss",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  {Ω : Type u} →\n    [inst : MeasurableSpace Ω] →\n      MeasureTheory.Measure Ω →\n        ((j : Fin N.L) → Ω → Fin (N.n j) → ℝ) → ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ)\n    (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) =>\n  ∫ (ω : Ω),\n    ∑ i : Fin N.d,\n      ∑ k : Fin N.d,\n        (ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct N (fun (j : Fin N.L) => ξ j ω) W i k - 1 i k) ^ 2 ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ((j : Fin N.L) → Fin (N.n j) → ℝ) →\n    ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → Matrix (Fin N.d) (Fin N.d) ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (D : (j : Fin N.L) → Fin (N.n j) → ℝ)\n    (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) =>\n  W.2 *\n    Fin.induction 1\n      (fun (j : Fin N.L) (Y : Matrix (Fin (N.dim j.castSucc)) (Fin N.d) ℝ) => Matrix.diagonal (D j) * (W.1 j * Y))\n      (Fin.last N.L)"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank",
+      "type": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network → ℕ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) => sInf (insert N.d (Set.range N.n))"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  {Ω : Type u} →\n    [inst : MeasurableSpace Ω] →\n      MeasureTheory.Measure Ω →\n        ((j : Fin N.L) → Ω → Fin (N.n j) → ℝ) →\n          ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N →\n            ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ)\n    (W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) =>\n  sInf\n    {x : ℝ |\n      ∃ (P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N) (γ :\n        Path W (ExactDropoutLossBarriersBetweenArbitraryDeep.act N P W')),\n        ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak N μ ξ γ x}"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N →\n    (j : Fin N.L) → Matrix (Fin (N.dim j.succ)) (Fin (N.dim j.castSucc)) ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network)\n    (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (j : Fin N.L) =>\n  ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows\n    (W.1 j * ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot N W j.castSucc)"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.price",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) → ℕ → Fin N.L → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) (j : Fin N.L) =>\n  (fderiv ℝ (ExactDropoutLossBarriersBetweenArbitraryDeep.gain N)\n      (ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint N k))\n    (Pi.single j 1)",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) (j : Fin N.L) =>\n  (fderiv ℝ (ExactDropoutLossBarriersBetweenArbitraryDeep.gain N)\n        (ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint N k) :\n      (Fin N.L → ℝ) → ℝ)\n    (Pi.single j 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph.eq_1",
+          "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (h : ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph N h = { Adj := fun (r s : ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h) => (↑s : ℕ) = (↑r : ℕ) + 1 ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N (↑s : ℕ) ≤ h ∨ (↑r : ℕ) = (↑s : ℕ) + 1 ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N (↑r : ℕ) ≤ h, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  (h : ℝ) → SimpleGraph (ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h)",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (h : ℝ) =>\n  {\n    Adj := fun (r s : ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h) =>\n      ↑s = ↑r + 1 ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N ↑s ≤ h ∨\n        ↑r = ↑s + 1 ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N ↑r ≤ h,\n    symm := ⋯, loopless := ⋯ }",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (h : ℝ) =>\n  {\n    Adj := fun (r s : ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h) =>\n      (↑s : ℕ) = (↑r : ℕ) + 1 ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N (↑s : ℕ) ≤ h ∨\n        (↑r : ℕ) = (↑s : ℕ) + 1 ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N (↑r : ℕ) ≤ h,\n    symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraphInclusion.eq_1",
+          "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {h h' : ℝ} (hh : h ≤ h'), ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraphInclusion N hh = SimpleGraph.ConnectedComponent.map { toFun := fun (r : ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h) => ⟨(↑r : ℕ), ⋯⟩, map_rel' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraphInclusion",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  {h h' : ℝ} →\n    h ≤ h' →\n      (ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph N h).ConnectedComponent →\n        (ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph N h').ConnectedComponent",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {h h' : ℝ} (hh : h ≤ h') =>\n  SimpleGraph.ConnectedComponent.map\n    { toFun := fun (r : ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h) => ⟨↑r, ⋯⟩, map_rel' := ⋯ }",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {h h' : ℝ} (hh : h ≤ h') =>\n  SimpleGraph.ConnectedComponent.map\n    { toFun := fun (r : ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h) => ⟨(↑r : ℕ), ⋯⟩, map_rel' := ⋯ }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss",
+      "type": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network → ℕ → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (r : ℕ) =>\n  ↑N.d - ↑r * ExactDropoutLossBarriersBetweenArbitraryDeep.gain N fun (j : Fin N.L) => ↑(N.n j) / ↑r",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (r : ℕ) =>\n  (↑N.d : ℝ) -\n    (↑r : ℝ) * ExactDropoutLossBarriersBetweenArbitraryDeep.gain N fun (j : Fin N.L) => (↑(N.n j) : ℝ) / (↑r : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm",
+      "type": "{m n : ℕ} → Matrix (Fin m) (Fin n) ℝ → Fin m → ℝ",
+      "value": "fun {m n : ℕ} (Z : Matrix (Fin m) (Fin n) ℝ) (i : Fin m) => √(∑ k : Fin n, Z i k ^ 2)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → (Fin n → ℤˣ) → Matrix (Fin n) (Fin n) ℝ",
+      "value": "fun {n : ℕ} (σ : Equiv.Perm (Fin n)) (s : Fin n → ℤˣ) => Matrix.of fun (i k : Fin n) => if σ i = k then ↑↑(s i) else 0",
+      "value_typed": "fun {n : ℕ} (σ : Equiv.Perm (Fin n)) (s : Fin n → ℤˣ) =>\n  (Matrix.of : (Fin n → Fin n → ℝ) → Matrix (Fin n) (Fin n) ℝ) fun (i k : Fin n) =>\n    if (σ : Fin n → Fin n) i = k then (↑(↑(s i) : ℤ) : ℝ) else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector.eq_1",
+          "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (j : Fin N.L), ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector N k W j = (((Matrix.toEuclideanLin : Matrix (Fin (N.dim j.succ)) (Fin (N.dim j.castSucc)) ℝ → EuclideanSpace ℝ (Fin (N.dim j.castSucc)) →ₗ[ℝ] EuclideanSpace ℝ (Fin (N.dim j.succ))) (ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight N W j)).singularValues : ℕ → ℝ) (k - 1) ^ 2"
+        }
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ℕ → ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N → Fin N.L → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ)\n    (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (j : Fin N.L) =>\n  (Matrix.toEuclideanLin (ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight N W j)).singularValues (k - 1) ^\n    2",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ)\n    (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (j : Fin N.L) =>\n  (((Matrix.toEuclideanLin :\n              Matrix (Fin (N.dim j.succ)) (Fin (N.dim j.castSucc)) ℝ →\n                EuclideanSpace ℝ (Fin (N.dim j.castSucc)) →ₗ[ℝ] EuclideanSpace ℝ (Fin (N.dim j.succ)))\n            (ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight N W j)).singularValues :\n        ℕ → ℝ)\n      (k - 1) ^\n    2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.strictness.eq_1",
+          "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ), ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k = ∑ j : Fin N.L, N.a j / (2 * (↑(N.n j) : ℝ) / (↑k : ℝ) + N.a j)"
+        }
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.strictness",
+      "type": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network → ℕ → ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) =>\n  ∑ j : Fin N.L, N.a j / (2 * ↑(N.n j) / ↑k + N.a j)",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) =>\n  ∑ j : Fin N.L, N.a j / (2 * (↑(N.n j) : ℝ) / (↑k : ℝ) + N.a j)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.sublevelInclusion.eq_1",
+          "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) {h h' : ℝ} (hh : h ≤ h'), ExactDropoutLossBarriersBetweenArbitraryDeep.sublevelInclusion N μ ξ hh = Quot.map (fun (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h) => ⟨(↑W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), ⋯⟩) ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.sublevelInclusion",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  {Ω : Type u} →\n    [inst : MeasurableSpace Ω] →\n      (μ : MeasureTheory.Measure Ω) →\n        (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) →\n          {h h' : ℝ} →\n            h ≤ h' →\n              ExactDropoutLossBarriersBetweenArbitraryDeep.SublevelComponents N μ ξ h →\n                ExactDropoutLossBarriersBetweenArbitraryDeep.SublevelComponents N μ ξ h'",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) {h h' : ℝ} (hh : h ≤ h') =>\n  Quot.map (fun (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h) => ⟨↑W, ⋯⟩) ⋯",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [MeasurableSpace Ω]\n    (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) {h h' : ℝ} (hh : h ≤ h') =>\n  Quot.map\n    (fun (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h) =>\n      ⟨(↑W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), ⋯⟩)\n    ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N →\n    (j : Fin (N.L + 1)) → Matrix (Fin (N.dim j)) (Fin (N.dim j)) ℝ",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network)\n    (P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N) (j : Fin (N.L + 1)) =>\n  Fin.cases 1 (fun (j : Fin N.L) => ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix (P j).1 (P j).2) j"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily",
+      "type": "(N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) →\n  ℕ → Set (ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N)",
+      "value": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (r : ℕ) =>\n  {W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N |\n    ∃ (U : Matrix (Fin N.d) (Fin r) ℝ) (F : (j : Fin N.L) → Matrix (Fin (N.n j)) (Fin r) ℝ),\n      U.transpose * U = 1 ∧\n        (∀ (j : Fin N.L) (i : Fin (N.n j)), ∑ l : Fin r, F j i l ^ 2 = 1) ∧\n          (∀ (j : Fin N.L), (F j).transpose * F j = (↑(N.n j) / ↑r) • 1) ∧\n            (∀ (j : Fin N.L),\n                W.1 j =\n                  (Fin.cons 1 (fun (i : Fin N.L) => ↑(N.n i) / ↑r) j.castSucc)⁻¹ •\n                    (F j * (Fin.cases U F j.castSucc).transpose)) ∧\n              W.2 =\n                ((ExactDropoutLossBarriersBetweenArbitraryDeep.gain N fun (j : Fin N.L) => ↑(N.n j) / ↑r) /\n                    Fin.cons 1 (fun (i : Fin N.L) => ↑(N.n i) / ↑r) (Fin.last N.L)) •\n                  (U * (Fin.cases U F (Fin.last N.L)).transpose)}",
+      "value_typed": "fun (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (r : ℕ) =>\n  {W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N |\n    ∃ (U : Matrix (Fin N.d) (Fin r) ℝ) (F : (j : Fin N.L) → Matrix (Fin (N.n j)) (Fin r) ℝ),\n      U.transpose * U = 1 ∧\n        (∀ (j : Fin N.L) (i : Fin (N.n j)), ∑ l : Fin r, F j i l ^ 2 = 1) ∧\n          (∀ (j : Fin N.L), (F j).transpose * F j = ((↑(N.n j) : ℝ) / (↑r : ℝ)) • 1) ∧\n            (∀ (j : Fin N.L),\n                W.1 j =\n                  (Fin.cons 1 (fun (i : Fin N.L) => (↑(N.n i) : ℝ) / (↑r : ℝ)) j.castSucc)⁻¹ •\n                    (F j * (Fin.cases U F j.castSucc).transpose)) ∧\n              W.2 =\n                ((ExactDropoutLossBarriersBetweenArbitraryDeep.gain N fun (j : Fin N.L) => (↑(N.n j) : ℝ) / (↑r : ℝ)) /\n                    Fin.cons 1 (fun (i : Fin N.L) => (↑(N.n i) : ℝ) / (↑r : ℝ)) (Fin.last N.L)) •\n                  (U * (Fin.cases U F (Fin.last N.L)).transpose)}"
+    },
+    {
+      "kind": "def",
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows",
+      "type": "{m n : ℕ} → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ",
+      "value": "fun {m n : ℕ} (Z : Matrix (Fin m) (Fin n) ℝ) =>\n  Matrix.of fun (i : Fin m) (k : Fin n) => Z i k / ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm Z i",
+      "value_typed": "fun {m n : ℕ} (Z : Matrix (Fin m) (Fin n) ℝ) =>\n  (Matrix.of : (Fin m → Fin n → ℝ) → Matrix (Fin m) (Fin n) ℝ) fun (i : Fin m) (k : Fin n) =>\n    Z i k / ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm Z i"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.mk",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.rec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.mk",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.rec",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.allocation",
+      "details": [
+        "Classical.epsilon"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter",
+      "details": [
+        "Classical.epsilon"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.gain",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.loss",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.price",
+      "details": [
+        "fderiv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.strictness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights",
+      "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ), 2 ≤ k → k ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N → (∀ z ∈ Set.Icc 0 1, ∀ (b t : Fin N.L → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation N k z b t ↔ ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z = (b, t)) ∧ (∃! z : ℝ, z ∈ Set.Icc 0 1 ∧ IsMinOn (ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain N k) (Set.Icc 0 1) z) ∧ (ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1 → (∀ z ∈ Set.Ioo 0 1, ExactDropoutLossBarriersBetweenArbitraryDeep.gain N (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).2 = z * ExactDropoutLossBarriersBetweenArbitraryDeep.gain N (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).1 ↔ z = ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter N k) ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter N k ∈ Set.Ioo 0 1 ∧ IsMinOn (ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain N k) (Set.Icc 0 1) (ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter N k) ∧ max (ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N (k - 1)) (ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N k) < ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k) ∧ (1 ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k → IsMinOn (ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain N k) (Set.Icc 0 1) 1 ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k = ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N k ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N (k - 1) < ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N k)",
+      "statement_sha256": "a70fc1c68f2d3304c40b4578257fbdad4fd3bfe12eb2409b877a257bfeb0c25c"
+    },
+    {
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks",
+      "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily N μ ξ → ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ",
+      "statement_sha256": "cb7a28f563e06c9876e1b4463e1faa500e4a952d441ec09fd09287d0356f442d"
+    },
+    {
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families",
+      "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ → (∀ (h : ℝ) (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W ≤ h → ∃ (r : ℕ), 1 ≤ r ∧ r ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N ∧ ∃ V ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N r, ∃ (γ : Path W V), ∀ (s : ↑unitInterval), ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ (γ s) ≤ h) ∧ ∃ (m : ℝ), IsLeast (Set.range (ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ)) m ∧ IsLeast (ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N '' Set.Icc 1 (ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N)) m",
+      "statement_sha256": "afedb2f8174d109385f0539917822c1255d07882289bb4cfe2f17b62d154a0a0",
+      "statement_typed": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ → (∀ (h : ℝ) (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W ≤ h → ∃ (r : ℕ), 1 ≤ r ∧ r ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N ∧ ∃ V ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N r, ∃ (γ : Path W V), ∀ (s : (↑unitInterval : Type)), ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ ((γ : (↑unitInterval : Type) → ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) s) ≤ h) ∧ ∃ (m : ℝ), IsLeast (Set.range (ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ)) m ∧ IsLeast (ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N '' Set.Icc 1 (ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N)) m"
+    },
+    {
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula",
+      "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ → ∀ (W W' V V' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V → ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W' V' → IsLeast {h : ℝ | ∃ (P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N) (γ : Path W (ExactDropoutLossBarriersBetweenArbitraryDeep.act N P W')), ∀ (s : ↑unitInterval), ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ (γ s) ≤ h} (sSup ({ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W, ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W'} ∪ {h : ℝ | ∃ (k : ℕ), 2 ≤ k ∧ k ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1 ∧ ¬(ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V ↔ ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V') ∧ h = ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k})) ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight N μ ξ W W' = sSup ({ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W, ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W'} ∪ {h : ℝ | ∃ (k : ℕ), 2 ≤ k ∧ k ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1 ∧ ¬(ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V ↔ ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V') ∧ h = ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k}) ∧ ∃ (P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N) (γ : Path W (ExactDropoutLossBarriersBetweenArbitraryDeep.act N P W')), ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak N μ ξ γ (ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight N μ ξ W W')",
+      "statement_sha256": "5d3d3cb25c2c631e89fee3848e591f889046f782736cae84d00e0f24269f8615",
+      "statement_typed": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ → ∀ (W W' V V' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V → ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W' V' → IsLeast {h : ℝ | ∃ (P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N) (γ : Path W (ExactDropoutLossBarriersBetweenArbitraryDeep.act N P W')), ∀ (s : (↑unitInterval : Type)), ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ ((γ : (↑unitInterval : Type) → ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) s) ≤ h} (sSup ({ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W, ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W'} ∪ {h : ℝ | ∃ (k : ℕ), 2 ≤ k ∧ k ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1 ∧ ¬(ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V ↔ ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V') ∧ h = ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k})) ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight N μ ξ W W' = sSup ({ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W, ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W'} ∪ {h : ℝ | ∃ (k : ℕ), 2 ≤ k ∧ k ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1 ∧ ¬(ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V ↔ ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V') ∧ h = ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k}) ∧ ∃ (P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N) (γ : Path W (ExactDropoutLossBarriersBetweenArbitraryDeep.act N P W')), ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak N μ ξ γ (ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight N μ ξ W W')"
+    },
+    {
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance",
+      "statement": "∀ {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork.L) → Ω → Fin (ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork μ ξ → ∀ (V V' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork), V ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork 4 → V' ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork 1 → ExactDropoutLossBarriersBetweenArbitraryDeep.loss ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork μ ξ (V.1, (9 / 10) • V.2) = 89 / 25 ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.loss ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork μ ξ (V'.1, (9 / 10) • V'.2) = 89 / 25 ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork μ ξ (V.1, (9 / 10) • V.2) (V'.1, (9 / 10) • V'.2) = 57 / 16 ∧ IsLeast {x : ℝ | ∃ W ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork 4, ∃ W' ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork 1, ∃ (γ : Path W W'), ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork μ ξ γ x} (57 / 16)",
+      "statement_sha256": "55c46c2dfffbdcd8bb0d2485406e6326f986116dc8083f49eca2bc81131291e2"
+    },
+    {
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law",
+      "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ → ∀ (r q : ℕ), 1 ≤ r → r < q → q ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N → IsLeast {x : ℝ | ∃ W ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N q, ∃ W' ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N r, ∃ (γ : Path W W'), ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak N μ ξ γ x} (sSup (ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N '' Set.Ioc r q))",
+      "statement_sha256": "6be380a6ab8d983d52c1dd7c366eb1ac580c6dc78f1170f72c7069099991e6f5"
+    },
+    {
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels",
+      "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ → ∀ (r : ℕ), 1 ≤ r → r ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N → (ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N r).Nonempty ∧ ∀ W ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N r, ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W = ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N r ∧ (ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct N (fun (x : Fin N.L) (x_1 : Fin (N.n x)) => 1) W).rank = r",
+      "statement_sha256": "e7591d40b2a482d03b72b17e7405199563e18774b29f7dced0b6fa5ceba04d45"
+    },
+    {
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts",
+      "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ → ∀ (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), (∃ (V : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V) ∧ ∀ (V : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V → ExactDropoutLossBarriersBetweenArbitraryDeep.IsLive N V ∧ ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ V = ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W ∧ (ExactDropoutLossBarriersBetweenArbitraryDeep.IsLive N W → V = W)",
+      "statement_sha256": "10b49cf5e2c0881bb3727684b4c7c90b2ecaf730aa6ae90b440030716a5fd94e"
+    },
+    {
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification",
+      "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ → (∀ (h : ℝ), Equivalence fun (W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h) => ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm N μ ξ h ↑W ↑W') ∧ ∃ (φ : (h : ℝ) → (ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph N h).ConnectedComponent → ExactDropoutLossBarriersBetweenArbitraryDeep.SublevelComponents N μ ξ h), (∀ (h : ℝ), Function.Bijective (φ h)) ∧ (∀ (h : ℝ) (r : ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h) (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h), ↑W ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N ↑r → φ h ((ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph N h).connectedComponentMk r) = Quot.mk (fun (W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h) => ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm N μ ξ h ↑W ↑W') W) ∧ ∀ (h h' : ℝ) (hh : h ≤ h') (c : (ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph N h).ConnectedComponent), φ h' (ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraphInclusion N hh c) = ExactDropoutLossBarriersBetweenArbitraryDeep.sublevelInclusion N μ ξ hh (φ h c)",
+      "statement_sha256": "f63462666516fdd1568e426ea1ce7b5ba16f05124b2aab111bcf3c5006f7a5c0",
+      "statement_typed": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ → (∀ (h : ℝ), Equivalence fun (W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h) => ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm N μ ξ h (↑W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (↑W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N)) ∧ ∃ (φ : (h : ℝ) → (ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph N h).ConnectedComponent → ExactDropoutLossBarriersBetweenArbitraryDeep.SublevelComponents N μ ξ h), (∀ (h : ℝ), Function.Bijective (φ h)) ∧ (∀ (h : ℝ) (r : ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h) (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h), (↑W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N (↑r : ℕ) → φ h ((ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph N h).connectedComponentMk r) = Quot.mk (fun (W W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N μ ξ h) => ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm N μ ξ h (↑W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (↑W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N)) W) ∧ ∀ (h h' : ℝ) (hh : h ≤ h') (c : (ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph N h).ConnectedComponent), φ h' (ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraphInclusion N hh c) = ExactDropoutLossBarriersBetweenArbitraryDeep.sublevelInclusion N μ ξ hh (φ h c)"
+    },
+    {
+      "name": "ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair",
+      "statement": "∀ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) {Ω : Type u} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ), ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ → ∀ (k : ℕ), 2 ≤ k → k ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N → ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1 → ∀ (W V V' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W < ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k → ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V → ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V' → ∑ j : Fin N.L, ExactDropoutLossBarriersBetweenArbitraryDeep.price N k j * ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector N k V j ≠ ∑ j : Fin N.L, ExactDropoutLossBarriersBetweenArbitraryDeep.price N k j * ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint N k j ∧ (ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V ↔ ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V')",
+      "statement_sha256": "4670ac3a782c44f56b730aceb6680799755b7ff16700c2052c2ec2288490d983"
+    }
+  ]
+}

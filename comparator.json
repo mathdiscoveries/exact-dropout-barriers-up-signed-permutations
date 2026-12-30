@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula",
+    "ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks",
+    "ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts",
+    "ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair",
+    "ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels",
+    "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights",
+    "ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification",
+    "ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families",
+    "ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law",
+    "ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

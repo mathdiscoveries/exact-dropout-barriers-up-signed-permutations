@@ -1,0 +1,700 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "5c7a56092d9d686bec307588dd0695c5ae0de71da2d665df24e8ccf9b0f5d65d",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 699,
+    "compared_theorems": 10,
+    "supporting": 689,
+    "note": "axiom_reports counts the standalone #print axioms queries in ExactDropoutLossBarriersBetweenArbitraryDeep/Verify.lean, not all declarations in the library."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": false,
+      "informal_statement": "For a deep linear network learning to copy its input under random unit removal, we determine the least peak\n> loss along a path between any two weight settings, allowing hidden units to be reordered and their signs\n> reversed. Each strict barrier to dropping one fitted direction gives a test on the endpoints. The peak is the\n> largest of the two endpoint losses and the barriers whose tests disagree. [Theorem context: For masks with the moment conditions and any weight tuples W and W′ with repairs V and V′: let M be the largest of R(W), R(W′) and the barriers H_k with 2 ≤ k ≤ D and B_k < 1 whose tests have different outcomes at V and V′. Then M is the least level h for which some continuous path from W to a hidden signed permutation of W′ stays in {R ≤ h}. M equals the height H(W, W′), the infimum of the maxima of R along such paths, and some such path has the maximum M.]",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula",
+      "lean_statement_sha256": "5d3d3cb25c2c631e89fee3848e591f889046f782736cae84d00e0f24269f8615",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula holds for every ExactDropoutLossBarriersBetweenArbitraryDeep.Network, every mask family satisfying ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily (which includes rescaled Bernoulli masks via ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks), every pair of weight tuples W, W', and any repairs V, V' satisfying ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair. It equates ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight to the supremum (exact maximum, as the set is finite and nonempty) of the two endpoint losses and the strict barriers ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k (2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N, ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1) where ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit disagrees, and proves attainment along a continuous path up to ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry."
+    },
+    {
+      "id": "C2",
+      "is_main": false,
+      "informal_statement": "For the identity target, the least peak loss between any two weight tuples up to hidden signed permutations\n> is the maximum of the two endpoint losses and the selected barriers H_k. At each endpoint, repair zero rows\n> and normalize the hidden weights. For each 2 <= k <= D with B_k < 1, test whether a fixed linear combination\n> of the squared k-th singular values of the normalized hidden weights exceeds its threshold. Select H_k\n> exactly when the two endpoints give different answers. If no barrier is selected, the least peak loss is the\n> larger endpoint loss. [Theorem context: For masks with the moment conditions and any weight tuples W and W′ with repairs V and V′: let M be the largest of R(W), R(W′) and the barriers H_k with 2 ≤ k ≤ D and B_k < 1 whose tests have different outcomes at V and V′. Then M is the least level h for which some continuous path from W to a hidden signed permutation of W′ stays in {R ≤ h}. M equals the height H(W, W′), the infimum of the maxima of R along such paths, and some such path has the maximum M.]",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula",
+      "lean_statement_sha256": "5d3d3cb25c2c631e89fee3848e591f889046f782736cae84d00e0f24269f8615",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula evaluates ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit on arbitrary repairs V, V' (via ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair), comparing the fixed linear combination of squared k-th singular values ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector of ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight weighted by ExactDropoutLossBarriersBetweenArbitraryDeep.price against the threshold built from ExactDropoutLossBarriersBetweenArbitraryDeep.price and ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint. When no barrier satisfies 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N, ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1, and differing ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit, the union reduces to {ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi W, ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi W'}, whose sSup is the larger endpoint loss."
+    },
+    {
+      "id": "C3",
+      "is_main": true,
+      "informal_statement": "For masks satisfying the moment conditions of C11, let `W,W'` be any two weight tuples and `V,V'` any\n> respective repairs. The infimum over paths from `W` to a signed permutation of `W'` is attained. With the\n> two tests evaluated on `V,V'`, respectively, the least peak loss is\n> `𝓗(W,W') = max({R(W),R(W')} ∪ {H_k : 2 <= k <= D, B_k < 1, ε_k(V) ≠ ε_k(V')})`. [Theorem context: For masks with the moment conditions and any weight tuples W and W′ with repairs V and V′: let M be the largest of R(W), R(W′) and the barriers H_k with 2 ≤ k ≤ D and B_k < 1 whose tests have different outcomes at V and V′. Then M is the least level h for which some continuous path from W to a hidden signed permutation of W′ stays in {R ≤ h}. M equals the height H(W, W′), the infimum of the maxima of R along such paths, and some such path has the maximum M.]",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula",
+      "lean_statement_sha256": "5d3d3cb25c2c631e89fee3848e591f889046f782736cae84d00e0f24269f8615",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula quantifies over all ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily, all W, W', V, V' with ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V and ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W' V', and proves three conjuncts matching the claim verbatim: IsLeast for the sublevel joinability set, equality of ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight with the sSup (exact maximum of the finite nonempty union), and existence of P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N and a continuous path gamma attaining ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak at ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight."
+    },
+    {
+      "id": "C4",
+      "is_main": true,
+      "informal_statement": "For masks satisfying the moment conditions of C11, suppose `2 <= k <= D`, `B_k < 1` and `R(W) < H_k`.\n> The test at `k` never gives equality at any repair of `W` and gives the same bit at any two repairs of `W`.",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair",
+      "lean_statement_sha256": "4670ac3a782c44f56b730aceb6680799755b7ff16700c2052c2ec2288490d983",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair assumes ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily, 2 <= k, k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N, ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1, ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi W < ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k, ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V, and ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V', and proves both non-equality of the linear functional of ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector against the ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint threshold at V and equivalence ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V <-> ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit N k V'."
+    },
+    {
+      "id": "C4-repair",
+      "is_main": false,
+      "informal_statement": "For masks satisfying the moment conditions of C11, every weight tuple `W` has a repair. Every repair `V` of\n> `W` is live and satisfies `R(V) = R(W)`. If `W` is live, then every repair `V` of `W` equals `W`.",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts",
+      "lean_statement_sha256": "10b49cf5e2c0881bb3727684b4c7c90b2ecaf730aa6ae90b440030716a5fd94e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts assumes ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily and an arbitrary W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N (with no loss threshold), and proves both existence of V with ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V and that every such V satisfies ExactDropoutLossBarriersBetweenArbitraryDeep.IsLive N V, ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi V = ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi W, and ExactDropoutLossBarriersBetweenArbitraryDeep.IsLive N W -> V = W."
+    },
+    {
+      "id": "C5",
+      "is_main": true,
+      "informal_statement": "Each `E_r` is nonempty and has constant loss `R_r` and unmasked product of rank `r`.",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels",
+      "lean_statement_sha256": "e7591d40b2a482d03b72b17e7405199563e18774b29f7dced0b6fa5ceba04d45",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels proves for every 1 <= r <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily that ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N r is nonempty and every W in it satisfies ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi W = ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N r and Matrix.rank (ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct N (fun _ _ => 1) W) = r."
+    },
+    {
+      "id": "C6",
+      "is_main": true,
+      "informal_statement": "The minimizer of `G_k` is unique. For `B_k < 1` it is `z_k` and `H_k > max(R_{k-1}, R_k)`. For `B_k >= 1` it\n> is `1` and `H_k = R_k > R_{k-1}`.",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights",
+      "lean_statement_sha256": "a70fc1c68f2d3304c40b4578257fbdad4fd3bfe12eb2409b877a257bfeb0c25c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights proves for every 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N that ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z is the unique solution of ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation on Set.Icc 0 1, ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain N k has a unique minimizer on Set.Icc 0 1, for ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1 ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter N k is the unique root in Set.Ioo 0 1 and minimizes ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain N k with max (ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N (k - 1)) (ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N k) < ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k, and for 1 <= ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k the minimizer is 1 with ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k = ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N k and ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N (k - 1) < ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N k."
+    },
+    {
+      "id": "C7",
+      "is_main": true,
+      "informal_statement": "For every real `h`, form the graph with vertices `r` for `R_r <= h` and edges `(k-1,k)` for `H_k <= h`.\n> Sending each vertex to the component containing `E_r` induces a bijection of graph components with the\n> components of `{R <= h}` modulo signed permutations. This correspondence respects inclusions as `h` increases.",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification",
+      "lean_statement_sha256": "f63462666516fdd1568e426ea1ce7b5ba16f05124b2aab111bcf3c5006f7a5c0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification proves under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily that ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm is an equivalence relation on ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N mu xi h for every real h (so ExactDropoutLossBarriersBetweenArbitraryDeep.SublevelComponents has no extra transitive-closure identification), and constructs bijections from (ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph N h).ConnectedComponent to ExactDropoutLossBarriersBetweenArbitraryDeep.SublevelComponents N mu xi h sending each ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex r to the class of every W in ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N r.1 and commuting with ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraphInclusion and ExactDropoutLossBarriersBetweenArbitraryDeep.sublevelInclusion for h <= h'."
+    },
+    {
+      "id": "C8",
+      "is_main": true,
+      "informal_statement": "Every ordinary path component of the sublevel set meets some `E_r`. In particular\n> `min_W R(W) = min_r R_r`.",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families",
+      "lean_statement_sha256": "afedb2f8174d109385f0539917822c1255d07882289bb4cfe2f17b62d154a0a0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families proves under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily that for every real h and every W with ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi W <= h there exist 1 <= r <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N, V in ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N r, and an ordinary continuous path gamma from W to V staying in {ExactDropoutLossBarriersBetweenArbitraryDeep.loss <= h} (with no symmetry action), and that there exists a common attained least value m for Set.range (ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi) and ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N '' Set.Icc 1 (ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N)."
+    },
+    {
+      "id": "C9",
+      "is_main": true,
+      "informal_statement": "For any `1 <= r < q <= D`, with endpoints free in their respective families, the ordinary path minimum exists\n> and equals `max_{r<k<=q} H_k`.",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law",
+      "lean_statement_sha256": "6be380a6ab8d983d52c1dd7c366eb1ac580c6dc78f1170f72c7069099991e6f5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law proves under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily and 1 <= r < q <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N that sSup (ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N '' Set.Ioc r q) (the exact maximum over the finite nonempty set Set.Ioc r q) is the attained least element (IsLeast) of the set of ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak values over all W in ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N q, W' in ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily N r, and ordinary continuous paths gamma from W to W' without symmetry."
+    },
+    {
+      "id": "C10",
+      "is_main": true,
+      "informal_statement": "Let `L = 2, d = n_1 = n_2 = 4, a_1 = a_2 = 2`. For an arbitrary tuple in `E_4` and one in `E_1`, multiply just\n> the output matrix of each by `9/10` to obtain `W, W'`. Both losses equal `89/25`, and `𝓗(W,W') = 57/16`. The\n> ordinary free-endpoint minimum from `E_4` to `E_1` is also `57/16`.",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance",
+      "lean_statement_sha256": "55c46c2dfffbdcd8bb0d2485406e6326f986116dc8083f49eca2bc81131291e2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance instantiates ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork (L = 2, d = 4, n = (4, 4), a = (2, 2)) and proves for every ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily and all V in ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork 4 and V' in ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork 1 that scaling only V.2 and V'.2 by 9/10 gives ExactDropoutLossBarriersBetweenArbitraryDeep.loss equal to 89/25 for both, ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight equal to 57/16, and IsLeast equal to 57/16 for ordinary free-endpoint ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak values from E_4 to E_1."
+    },
+    {
+      "id": "C11",
+      "is_main": false,
+      "informal_statement": "The diagonal entries in each layer are independent, each equal to `1+a_j` with probability `1/(1+a_j)` and\n> zero otherwise. More generally the theorem allows independent layers with pairwise uncorrelated real diagonal\n> entries in layer `j` of mean one and variance `a_j`.",
+      "lean_theorem": "ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks",
+      "lean_statement_sha256": "cb7a28f563e06c9876e1b4463e1faa500e4a952d441ec09fd09287d0356f442d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks_witness",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks proves that every mask family satisfying ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily also satisfies ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily, and all loss theorems quantify over arbitrary ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily (where MemLp 2 is the standard finite-variance square-integrability condition)."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation",
+      "kind": "nat_truncating_sub",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation, the expression ((k : R) - 1) casts k to R before subtracting 1, so it is real subtraction rather than truncating Nat subtraction."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily",
+      "kind": "division_operator",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily, both divisions have denominator 1 + N.a j, which is strictly greater than 1 by ExactDropoutLossBarriersBetweenArbitraryDeep.Network.a_pos."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.mk",
+      "kind": "division_operator",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.mk, both real divisions have denominator 1 + N.a j > 1 > 0 by ExactDropoutLossBarriersBetweenArbitraryDeep.Network.a_pos, so division by zero cannot occur."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.rec",
+      "kind": "division_operator",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.rec, the inherited field types divide by 1 + N.a j > 1 > 0 (ExactDropoutLossBarriersBetweenArbitraryDeep.Network.a_pos), so no division by zero occurs."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily",
+      "kind": "nat_truncating_sub",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily, the subtraction (xi j omega i - 1) is in R, not truncating Nat subtraction."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.mk",
+      "kind": "junk_value_api",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.mk, the MeasureTheory.integral fields are accompanied by the structure fields isProbabilityMeasure and square_integrable (MemLp 2), which guarantee integrability of xi j omega i, (xi j omega i - 1)^2, and (xi j omega i - 1) * (xi j omega i' - 1) so Bochner integration never falls back to 0."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.rec",
+      "kind": "junk_value_api",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.rec, any inhabitant carries isProbabilityMeasure and square_integrable (MemLp 2), guaranteeing genuine integrability for all MeasureTheory.integral fields."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.allocation",
+      "kind": "junk_value_api",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.allocation uses Classical.epsilon, which returns an arbitrary fallback if no solution exists; ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights proves existence and uniqueness of ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation for 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N and z in Set.Icc 0 1, eliminating any junk value in the claimed range."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier",
+      "kind": "junk_value_api",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier uses sInf on ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain N k '' Set.Icc 0 1; ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights proves that ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain N k attains a unique minimum on Set.Icc 0 1 for 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N, so sInf is that attained minimum rather than the empty/unbounded fallback 0."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier",
+      "kind": "nat_truncating_sub",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.barrier, N.d - sInf (...) coerces N.d to R and performs real subtraction, not truncating Nat subtraction."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights",
+      "kind": "nat_truncating_sub",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights, the Nat subtraction k - 1 in ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N (k - 1) is guarded by the theorem hypothesis hk : 2 <= k, so k - 1 >= 1 with no underflow."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot",
+      "kind": "junk_value_api",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot, CFC.sqrt is applied to A * A.transpose + N.a j • 1 where N.a j > 0 by ExactDropoutLossBarriersBetweenArbitraryDeep.Network.a_pos, so the matrix argument is always symmetric positive definite and CFC.sqrt returns its unique positive definite square root."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter",
+      "kind": "junk_value_api",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter uses Classical.epsilon, which returns an arbitrary fallback if no root exists; ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights proves existence and uniqueness of the root in Set.Ioo 0 1 whenever 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N and ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1, which are the exact hypotheses of ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair and ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain",
+      "kind": "nat_truncating_sub",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain, ((k : R) - 1) casts k to R before subtracting 1, so it is real subtraction rather than truncating Nat subtraction."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula",
+      "kind": "junk_value_api",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula, sSup is taken over the union of the nonempty pair {ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi W, ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi W'} and the finite subset of barriers indexed by 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N, so the set is finite and nonempty and sSup equals its exact maximum."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance",
+      "kind": "division_operator",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance, all real divisions use explicit nonzero constant denominators 10, 25, and 16."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law",
+      "kind": "junk_value_api",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law, the theorem hypothesis r < q ensures Set.Ioc r q is finite and nonempty, so ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N '' Set.Ioc r q is finite and nonempty and sSup equals its exact maximum."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.gain",
+      "kind": "division_operator",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.gain, each factor divides by x j + N.a j; while the definition itself allows negative x j with x j + N.a j = 0 (returning 0 in Lean), ExactDropoutLossBarriersBetweenArbitraryDeep.Network.a_pos ensures N.a j > 0 so all denominators are strictly positive whenever 0 <= x j, which holds at all allocations, uniform vectors, and spectral points in the compared theorems."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.loss",
+      "kind": "junk_value_api",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.loss uses MeasureTheory.integral, which returns 0 on non-integrable functions; under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily (assumed by every compared theorem mentioning ExactDropoutLossBarriersBetweenArbitraryDeep.loss), ExactDropoutLossBarriersBetweenArbitraryDeep.loss_eq proves integrability and the exact quadratic moment formula."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.loss",
+      "kind": "nat_truncating_sub",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.loss, the entrywise difference inside the square is real subtraction in R, not truncating Nat subtraction."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank",
+      "kind": "junk_value_api",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank, insert N.d (Set.range N.n) is a nonempty subset of Nat (containing N.d), so sInf returns its exact least element without triggering the empty-set fallback 0."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight",
+      "kind": "junk_value_api",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight uses sInf over path peaks; under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily, ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula proves that the set is nonempty, bounded below, and attains its infimum."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.price",
+      "kind": "junk_value_api",
+      "justification": "ExactDropoutLossBarriersBetweenArbitraryDeep.price uses fderiv, which defaults to 0 if the function is not differentiable; under 2 <= k and ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1, ExactDropoutLossBarriersBetweenArbitraryDeep.pricePair (using ExactDropoutLossBarriersBetweenArbitraryDeep.differentiableAt_gain) proves ExactDropoutLossBarriersBetweenArbitraryDeep.gain N is differentiable at ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint N k."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss",
+      "kind": "division_operator",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss, N.n j / r divides by (r : R); while the definition accepts r = 0 (returning N.d via Lean's x / 0 = 0), ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels, ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights, ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families, and ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification all enforce 1 <= r (or 2 <= k for k - 1)."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss",
+      "kind": "nat_truncating_sub",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss, N.d - r * ... casts N.d and r to R and performs real subtraction, not truncating Nat subtraction."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm",
+      "kind": "junk_value_api",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm, Real.sqrt is applied to the finite sum of real squares sum_k (Z i k)^2 >= 0, so the negative-argument fallback of Real.sqrt is unreachable."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector",
+      "kind": "nat_truncating_sub",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector, k - 1 is Nat subtraction converting 1-based rank index k to 0-based singularValues index; while k = 0 truncates to 0 in the definition itself, ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair and ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula enforce 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N, preventing underflow."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.strictness",
+      "kind": "division_operator",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.strictness, 2 * N.n j / k divides by (k : R) and the outer division divides by 2 * N.n j / k + N.a j; the outer denominator is strictly positive for all k >= 0 by ExactDropoutLossBarriersBetweenArbitraryDeep.Network.a_pos, and all compared theorems referencing ExactDropoutLossBarriersBetweenArbitraryDeep.strictness assume 2 <= k, preventing division by 0 in the inner fraction."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily",
+      "kind": "division_operator",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily, divisions and inversions by (r : R) and (N.n j : R) / r are guarded in ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels, ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification, ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families, ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law, and ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance by 1 <= r and ExactDropoutLossBarriersBetweenArbitraryDeep.Network.two_le_n; at r = 0 the unit-row-norm equation 0 = 1 makes the set empty."
+    },
+    {
+      "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows",
+      "kind": "division_operator",
+      "justification": "In ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows, Z i k / ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm Z i divides by the Euclidean norm of row i; while zero rows map to zero via Lean's x / 0 = 0 in the definition itself, ExactDropoutLossBarriersBetweenArbitraryDeep.factors_of_isLive and ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts ensure strictly positive row norms whenever ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight is applied to a live repair."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (maximum loss along a continuous path, as in loss-barrier formulations such as Samuel K. Ainsworth, Jonathan Hayase, Siddhartha Srinivasa, Git Re-Basin: Merging Models modulo Permutation Symmetries, arXiv:2209.04836); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For a network N, measure mu, mask family xi, endpoints W and W', continuous path gamma : Path W W', and real x, asserts IsGreatest (Set.range fun s => ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi (gamma s)) x. The definition itself places no hypothesis on mu or xi; existence of a peak along every continuous path is proved under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily in ExactDropoutLossBarriersBetweenArbitraryDeep.exists_isPathPeak."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.loss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Poorya Mianjy, Raman Arora, On Dropout and Nuclear Norm Regularization, arXiv:1905.11887, Section 2 (expected squared Frobenius dropout objective, here for the identity target); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes the Bochner integral over omega of the entrywise sum of squares of ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct N (fun j => xi j omega) W - 1 with respect to mu. The definition itself places no integrability or probability hypothesis on mu or xi, so Lean's MeasureTheory.integral returns 0 if the integrand is not integrable; integrability and the exact quadratic moment formula are proved under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily in ExactDropoutLossBarriersBetweenArbitraryDeep.loss_eq."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct",
+      "discipline": "stat-ml",
+      "canonical_reference": "Poorya Mianjy, Raman Arora, On Dropout and Nuclear Norm Regularization, arXiv:1905.11887, Section 2 (deep linear network with diagonal multiplicative dropout masks); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For N, diagonal mask vectors D : (j : Fin N.L) -> Fin (N.n j) -> R, and W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N, multiplies W.2 on the left of the forward Fin.induction starting from the d x d identity matrix and applying Matrix.diagonal (D j) * (W.1 j * Y) at each hidden layer j : Fin N.L. The definition places no sign, bound, or nondegeneracy restriction on D or W."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network.dim",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines the layer-dimension sequence Fin.cons N.d N.n : Fin (N.L + 1) -> Nat, placing N.d at index 0 and N.n j at j.succ. Because N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network carries N.two_le_d and N.two_le_n, every entry of ExactDropoutLossBarriersBetweenArbitraryDeep.Network.dim N is at least 2."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.Network",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Structure bundling natural numbers L and d, hidden widths n : Fin L -> Nat, and mask variances a : Fin L -> R together with proof fields two_le_L : 2 <= L, two_le_d : 2 <= d, two_le_n : forall j, 2 <= n j, and a_pos : forall j, 0 < a j."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.Weights",
+      "discipline": "stat-ml",
+      "canonical_reference": "Poorya Mianjy, Raman Arora, On Dropout and Nuclear Norm Regularization, arXiv:1905.11887, Section 2 (deep linear network weight tuple space); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Product type pairing the family of hidden real matrices (j : Fin N.L) -> Matrix (Fin (N.dim j.succ)) (Fin (N.dim j.castSucc)) R with the output real matrix Matrix (Fin N.d) (Fin (N.dim (Fin.last N.L))) R, carrying Mathlib's product topology on finite real matrix spaces."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (min-max path loss modulo hidden signed permutations, extending permutation-aligned merging barriers as in Samuel K. Ainsworth, Jonathan Hayase, Siddhartha Srinivasa, Git Re-Basin: Merging Models modulo Permutation Symmetries, arXiv:2209.04836); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Takes sInf of the real numbers x satisfying ExactDropoutLossBarriersBetweenArbitraryDeep.IsPathPeak N mu xi gamma x for some P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N and continuous path gamma from W to ExactDropoutLossBarriersBetweenArbitraryDeep.act N P W'. The definition itself places no hypothesis on mu or xi, so Lean's sInf on R returns 0 if the set is empty or unbounded below; attainment and equality with the explicit barrier maximum are proved under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily in ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.act",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (extending the hidden-layer permutation action of Samuel K. Ainsworth, Jonathan Hayase, Siddhartha Srinivasa, Git Re-Basin: Merging Models modulo Permutation Symmetries, arXiv:2209.04836, to signed permutations); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Applies P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N to W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N by sending hidden matrix W.1 j to ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix N P j.succ * W.1 j * (ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix N P j.castSucc).transpose and output matrix W.2 to W.2 * (ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix N P (Fin.last N.L)).transpose."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (extending hidden-layer permutation matrices of Samuel K. Ainsworth, Jonathan Hayase, Siddhartha Srinivasa, Git Re-Basin: Merging Models modulo Permutation Symmetries, arXiv:2209.04836, to signed permutations); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N and layer index j : Fin (N.L + 1), returns the d x d identity matrix at j = 0 and ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix (P j).1 (P j).2 at hidden index j.succ via Fin.cases."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix",
+      "discipline": "stat-ml",
+      "canonical_reference": "Roger A. Horn and Charles R. Johnson, Matrix Analysis, Cambridge University Press (1985), Section 0.9.5 (permutation matrices, here with +-1 entries); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any n : Nat, permutation sigma : Equiv.Perm (Fin n), and sign vector s : Fin n -> Units Int, builds the n x n real matrix whose (i, k) entry is ((s i : Int) : R) if sigma i = k and 0 otherwise. The definition places no lower bound on n."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (extending hidden-layer permutation symmetries of Samuel K. Ainsworth, Jonathan Hayase, Siddhartha Srinivasa, Git Re-Basin: Merging Models modulo Permutation Symmetries, arXiv:2209.04836, to signed permutations); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Type abbreviation for the dependent tuple (j : Fin N.L) -> Equiv.Perm (Fin (N.n j)) x (Fin (N.n j) -> Units Int) of one permutation and one +-1 sign vector for each hidden layer j : Fin N.L."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines N.d - sInf (ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain N k '' Set.Icc 0 1) for any k : Nat. The definition places no hypothesis on k, and Lean's sInf on R returns 0 if the image set is unbounded below; attainment of a unique minimum on Set.Icc 0 1 is proved under 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N in ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ((k : R) - 1) * ExactDropoutLossBarriersBetweenArbitraryDeep.gain N (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).1 + ExactDropoutLossBarriersBetweenArbitraryDeep.gain N (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).2 for arbitrary k : Nat and z : R. The definition places no hypothesis on k or z and therefore inherits the fallback behaviors of ExactDropoutLossBarriersBetweenArbitraryDeep.allocation and ExactDropoutLossBarriersBetweenArbitraryDeep.gain outside 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N and z in Set.Icc 0 1, where ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights characterizes it."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.allocation",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Selects via Classical.epsilon a pair q : (Fin N.L -> R) x (Fin N.L -> R) satisfying ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation N k z q.1 q.2 for arbitrary k : Nat and z : R. The definition places no hypothesis on k or z, so Classical.epsilon yields an unspecified default pair if no allocation exists; existence and uniqueness are proved for 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N and z in Set.Icc 0 1 in ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on N, k : Nat, z : R, and b, t : Fin N.L -> R requiring for every j : Fin N.L that 0 <= t j, t j <= b j, ((k : R) - 1) * b j + t j = N.n j, and t j * (t j + N.a j) = z * (b j * (b j + N.a j)). The definition places no bound on k or z; ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights proves unique solvability when 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N and z in Set.Icc 0 1."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.gain",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes the finite product over j : Fin N.L of x j / (x j + N.a j) for an arbitrary vector x : Fin N.L -> R. The definition places no nonnegativity hypothesis on x, so if x j + N.a j = 0 then Lean's real division yields 0 for that factor; N.a_pos ensures 0 < N.a j so every denominator is positive whenever 0 <= x j, as holds in ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights and ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.TestBit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Endpoint tests\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Proposition asserting the strict inequality sum_j ExactDropoutLossBarriersBetweenArbitraryDeep.price N k j * ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint N k j < sum_j ExactDropoutLossBarriersBetweenArbitraryDeep.price N k j * ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector N k W j for arbitrary k : Nat and W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N. The definition itself assumes nothing about k, W, or ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k; ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair and ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula impose 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N, ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1, and ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (applying descending singular values as in Roger A. Horn and Charles R. Johnson, Matrix Analysis, Cambridge University Press (1985), Section 7.3, to each normalized hidden weight); stated in this paper, section \"Endpoint tests\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Maps k : Nat, W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N, and j : Fin N.L to (Matrix.toEuclideanLin (ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight N W j)).singularValues (k - 1) ^ 2. The definition places no hypothesis on k or W: in Lean k - 1 is truncated Nat subtraction (so k = 0 queries index 0), singularValues returns 0 past the smaller matrix dimension, and zero rows pass through ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight; ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair and ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula assume 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N and ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Endpoint tests\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows (W.1 j * ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot N W j.castSucc) for arbitrary W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N and j : Fin N.L. The definition places no liveness hypothesis on W, so any zero row of the product is mapped to a zero row by Lean's x / 0 = 0 inside ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows; unit row norms are guaranteed under ExactDropoutLossBarriersBetweenArbitraryDeep.IsLive by ExactDropoutLossBarriersBetweenArbitraryDeep.factors_of_isLive."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Endpoint tests\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Recursively defines matrices indexed by j : Fin (N.L + 1) via Fin.induction, starting from 1 at index 0 and setting K_{j+1} = Matrix.diagonal (ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm (W.1 j * K_j)) * CFC.sqrt (ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows (W.1 j * K_j) * (ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows (W.1 j * K_j)).transpose + N.a j • 1). The definition places no liveness hypothesis on W (so zero rows produce zero diagonal factors, while N.a_pos keeps the argument of CFC.sqrt positive definite); invertibility and second-moment factorization are proved under ExactDropoutLossBarriersBetweenArbitraryDeep.IsLive in ExactDropoutLossBarriersBetweenArbitraryDeep.factors_of_isLive."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows",
+      "discipline": "stat-ml",
+      "canonical_reference": "Roger A. Horn and Charles R. Johnson, Matrix Analysis, Cambridge University Press (1985), Section 5.2 (Euclidean vector normalization applied row-wise); stated in this paper, section \"Endpoint tests\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any m, n : Nat and matrix Z : Matrix (Fin m) (Fin n) R, defines the matrix with entry (i, k) equal to Z i k / ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm Z i. The definition places no nonzero-row hypothesis on Z, so Lean's real division sends every entry of a zero row to 0; nonzero rows are established on live tuples in ExactDropoutLossBarriersBetweenArbitraryDeep.factors_of_isLive and ExactDropoutLossBarriersBetweenArbitraryDeep.continuousAt_unitRows."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm",
+      "discipline": "stat-ml",
+      "canonical_reference": "Roger A. Horn and Charles R. Johnson, Matrix Analysis, Cambridge University Press (1985), Section 5.2 (Euclidean vector norm); stated in this paper, section \"Endpoint tests\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For any m, n : Nat, matrix Z : Matrix (Fin m) (Fin n) R, and row index i : Fin m, computes Real.sqrt (sum_k (Z i k)^2). The definition places no nonzero-row hypothesis on Z (zero rows have norm 0), and the radicand is always nonnegative."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Takes the second component (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k (ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter N k)).2 for arbitrary k : Nat. The definition places no hypothesis on k or ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k, inheriting the Classical.epsilon fallbacks of ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter and ExactDropoutLossBarriersBetweenArbitraryDeep.allocation when their defining equations lack solutions; uniqueness is proved under 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N and ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1 in ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Selects via Classical.epsilon a real z in Set.Ioo 0 1 solving ExactDropoutLossBarriersBetweenArbitraryDeep.gain N (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).2 = z * ExactDropoutLossBarriersBetweenArbitraryDeep.gain N (ExactDropoutLossBarriersBetweenArbitraryDeep.allocation N k z).1 for arbitrary k : Nat. The definition assumes nothing about k or ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k, so Classical.epsilon returns an unspecified real if no root in Set.Ioo 0 1 exists; existence and uniqueness are proved under 2 <= k <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N and ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1 in ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.price",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Evaluates fderiv R (ExactDropoutLossBarriersBetweenArbitraryDeep.gain N) (ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint N k) (Pi.single j 1) for arbitrary k : Nat and j : Fin N.L. The definition places no hypothesis on k or ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k, so Lean's fderiv returns 0 if ExactDropoutLossBarriersBetweenArbitraryDeep.gain N is not differentiable at ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint N k; differentiability and exact partial derivatives are proved under 2 <= k and ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1 in ExactDropoutLossBarriersBetweenArbitraryDeep.pricePair."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.strictness",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes sum_j N.a j / (2 * N.n j / k + N.a j) for arbitrary k : Nat. The definition places no hypothesis on k: at k = 0 Lean's real division yields 2 * N.n j / 0 = 0 so each summand becomes N.a j / N.a j = 1 (with 0 < N.a j by N.a_pos), whereas compared theorems such as ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights and ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair assume 2 <= k."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes sInf (insert N.d (Set.range N.n)) in Nat. Because insert N.d (Set.range N.n) always contains N.d, it is nonempty and sInf equals the exact minimum of N.d and all N.n j, which is at least 2 by N.two_le_d and N.two_le_n."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Endpoint tests\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Relation between W, V : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N asserting existence of a chain X : Fin (N.L + 1) -> ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N with X 0 = W, X (Fin.last N.L) = V, and ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepairStep N j (X j.castSucc) (X j.succ) for each j : Fin N.L. The definition places no liveness or loss hypothesis on W or V; existence, liveness, loss preservation, and uniqueness when live are proved in ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepairStep",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Endpoint tests\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Relation at hidden layer j : Fin N.L between X, Y : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N requiring nonzero rows of X.1 j to remain equal in Y.1 j, zero rows of X.1 j to become nonzero in Y.1 j, columns of the immediately following hidden weight (l.castSucc = j.succ) or output weight (Fin.last N.L = j.succ) indexed by ExactDropoutLossBarriersBetweenArbitraryDeep.IsZeroUnit N X ... k to become 0 in Y, and all other entries to match X."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsZeroUnit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Endpoint tests\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate on N, W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N, layer index m : Fin (N.L + 1), and unit index in Fin (N.dim m) defined by Fin.cases to be False at m = 0 and W.1 j i = 0 at m = j.succ. Places no assumption on W."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (generalizing the rescaled Bernoulli dropout masks of Poorya Mianjy, Raman Arora, On Dropout and Nuclear Norm Regularization, arXiv:1905.11887, Section 2, to second-moment conditions); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Prop-valued structure on N, a measurable space Omega, measure mu, and mask family xi bundling IsProbabilityMeasure mu, layer independence iIndepFun xi mu, square integrability MemLp (fun omega => xi j omega i) 2 mu, mean 1, variance N.a j, and zero within-layer covariance for distinct indices i != i'. The MemLp 2 field guarantees integrability of all Bochner integrals in the structure."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily",
+      "discipline": "stat-ml",
+      "canonical_reference": "Poorya Mianjy, Raman Arora, On Dropout and Nuclear Norm Regularization, arXiv:1905.11887, Section 2 (rescaled Bernoulli dropout masks); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Prop-valued structure bundling IsProbabilityMeasure mu, entrywise measurability, mutual independence across all (j, i) via iIndepFun, and probabilities ENNReal.ofReal (1 / (1 + N.a j)) for value 1 + N.a j and ENNReal.ofReal (N.a j / (1 + N.a j)) for value 0. Because 0 < N.a j by N.a_pos, the denominators 1 + N.a j exceed 1 and the two probabilities sum to 1 (leaving values on a mu-null set unconstrained); ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks proves implication to ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsLive",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Endpoint tests\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Predicate asserting forall (j : Fin N.L) i, W.1 j i != 0 for W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N; places no condition on the output matrix W.2."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines N.d - r * ExactDropoutLossBarriersBetweenArbitraryDeep.gain N (fun j => N.n j / r) for arbitrary r : Nat. The definition places no lower or upper bound on r: at r = 0, Lean's real division gives N.n j / 0 = 0 and returns N.d; ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels, ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights, ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families, and ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification impose 1 <= r <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (built from finite unit norm tight frame factors as studied in Jameson Cahill, Dustin G. Mixon, Nate Strawn, Connectivity and Irreducibility of Algebraic Varieties of Finite Unit Norm Tight Frames, doi:10.1137/16M1068773); stated in this paper, section \"Rank levels\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Set of W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N factored through an orthonormal-column matrix U : Matrix (Fin N.d) (Fin r) R and layer matrices F j : Matrix (Fin (N.n j)) (Fin r) R with unit-norm rows and (F j).transpose * F j = ((N.n j : R) / r) • 1 via the stated hidden and output formulas, for arbitrary r : Nat. The definition places no bound on r (at r = 0 the row-norm equation becomes 0 = 1 and Lean's real division by 0 returns 0); nonemptiness, loss, and rank r are proved under 1 <= r <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N in ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.sublevelInclusion",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Theorem\", Statement 2.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Given hh : h <= h', lifts the subtype inclusion W |-> <W.1, le_trans W.2 hh> via Quot.map from ExactDropoutLossBarriersBetweenArbitraryDeep.SublevelComponents N mu xi h to ExactDropoutLossBarriersBetweenArbitraryDeep.SublevelComponents N mu xi h'. The definition itself places no hypothesis on mu or xi; compatibility with ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraphInclusion is proved under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily in ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel",
+      "discipline": "stat-ml",
+      "canonical_reference": "Stephen Boyd and Lieven Vandenberghe, Convex Optimization, Cambridge University Press (2004), Section 3.1.6 (sublevel sets); stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Subtype {W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N // ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi W <= h} for arbitrary h : R, mu, and xi. The definition places no lower bound on h (so the type can be empty) and no hypothesis on mu or xi."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Model and symmetries\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Relation on W, W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N at level h : R asserting existence of P : ExactDropoutLossBarriersBetweenArbitraryDeep.HiddenSymmetry N and a continuous path gamma : Path W (ExactDropoutLossBarriersBetweenArbitraryDeep.act N P W') with ExactDropoutLossBarriersBetweenArbitraryDeep.loss N mu xi (gamma s) <= h for all s. The definition places no hypothesis on mu, xi, or h; that it is an equivalence relation on ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N mu xi h is proved under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily in ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.SublevelComponents",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Model and symmetries\" and section \"Theorem\", Statement 2.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Quotient type Quot of ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N mu xi h by ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm N mu xi h for arbitrary h : R, mu, and xi. The definition itself does not assume ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm is an equivalence relation (in Lean Quot forms the generated equivalence closure); ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification proves under ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily that ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm is already an equivalence relation on ExactDropoutLossBarriersBetweenArbitraryDeep.Sublevel N mu xi h."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraphInclusion",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Theorem\", Statement 2.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Given hh : h <= h', applies SimpleGraph.ConnectedComponent.map to the graph homomorphism sending each vertex r : ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h to the same rank in ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h' via le_trans _ hh."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Theorem\", Statement 2.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Subtype {r : Nat // 1 <= r and r <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N and ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss N r <= h} for arbitrary h : R. The definition places no lower bound on h, so the vertex type may be empty."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Theorem\", Statement 2.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "SimpleGraph on ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex N h for arbitrary h : R in which r and s are adjacent iff (s.1 = r.1 + 1 and ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N s.1 <= h) or (r.1 = s.1 + 1 and ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N r.1 <= h). Every vertex satisfies 1 <= r.1 <= ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N by the subtype predicate of ExactDropoutLossBarriersBetweenArbitraryDeep.RankVertex, so every edge evaluates ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N at a rank in [2, ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N]."
+    },
+    {
+      "decl": "ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work; stated in this paper, section \"Exact instance\".",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Concrete ExactDropoutLossBarriersBetweenArbitraryDeep.Network instance with L := 2, d := 4, n := fun _ => 4, and a := fun _ => 2, together with proofs of 2 <= 2, 2 <= 4, forall _, 2 <= 4, and forall _, 0 < (2 : R)."
+    }
+  ]
+}

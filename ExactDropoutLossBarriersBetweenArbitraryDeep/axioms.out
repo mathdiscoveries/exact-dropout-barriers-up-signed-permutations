@@ -1,0 +1,1671 @@
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.eq_of_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.exists_eigenBases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.full_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.full_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.gain_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.gain_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.gram_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.le_dim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.prefix_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.prod_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.rank_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.sum_gain_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.trace_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Channels.transfer_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.ContGood.continuousAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.ContGood.isoFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.EigenBases.nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.EigenBases.sum_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.EigenBases.unitDiag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Factors.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Factors.eq_weightsOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Factors.isLive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Factors.joinedIn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Factors.le_loss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Factors.loss_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Factors.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Factors.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Factors.trace_mul_transpose_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Factors.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FamilyData.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FamilyData.channels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FamilyData.eq_weightsOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FamilyData.factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FamilyData.frame_mul_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FamilyData.fullTransfer_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FamilyData.output' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FamilyData.tuple_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FamilyData.tuple_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FamilyData.unitFrame_orth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FrameLinked.mapSign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FrameLinked.neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FrameLinked.ofJoined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FrameLinked.ofSign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FrameLinked.symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.FrameLinked.trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.HasMoments.mask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.HasMoments.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsAllocation.unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.aemeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.indepFun_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.integral_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.integral_mul_same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.integral_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.prefix_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair.eq_of_isLive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair.isLive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair.joinedIn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair.joinedIn_unitWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepairStep.joinedIn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsSpectrum.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsSpectrum.exists_trace_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsSpectrum.trace_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsSpectrum.trace_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsSpectrum.trace_transpose_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsSpectrum.transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsoFrame.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsoFrame.signFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.IsoFrame.traceZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm.of_joinedIn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm.symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.JoinedModSymm.trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.KyFanBound.step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.beta_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.beta_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.chord_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.cost_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.cost_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.cost_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.curve_b' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.curve_t' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.gain_curve_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.gain_curve_le'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.gain_curve_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.gain_le_chord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.gain_le_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.gain_lt_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.le_gain_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.log_b' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.log_t' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.lt_coord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.PricePair.stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.TraceZero.restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Unimodal.lt_of_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Unimodal.lt_of_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Unimodal.lt_of_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Unimodal.lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.Unimodal.one_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.UnitDiag.signedPerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.UnitRowTuple.ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.act_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.act_familyWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.act_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.act_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.act_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.act_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.act_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.ae_eq_indicator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allLinked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allLinked_add_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allLinked_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allLinked_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allLinked_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allLinked_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_fst_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_snd_lt_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_snd_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_test_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_test_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.allocation_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_exact_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_exact_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_exact_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_exact_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.barriers_of_joined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.channelTuple_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.channels_channelTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.columns_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.columns_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.consFrame_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.consFrame_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousAt_contSecond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousAt_contThird' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousAt_covarianceRoot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousAt_nonsing_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousAt_normalizeTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousAt_rowNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousAt_testMargin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousAt_unitRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousOn_allocation_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousOn_allocation_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousOn_edgeGain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousOn_edgeSlope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousOn_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousOn_gain_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousOn_gain_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousOn_givens' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousOn_weightsOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuousOn_weightsOf_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_consFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_familyWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_frameMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_gramRoot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_gramRoot_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_loss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_maskedPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_nodeMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_planeRot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_projOff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_rotIn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_rotated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_scaledRoot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_signAct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_signFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_squaredSingular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_topSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_transferPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_tupleGain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.continuous_unitWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.coordinateColumns_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.coordinateColumns_orth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot_eq_scaledRoot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot_eye' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.covarianceRoot_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.criticalPoint_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.critical_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.critical_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.curve_eq_of_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.curve_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.curve_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.curve_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.diagForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.diagonal_mul_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.diagonal_mul_signedPerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.diagonal_mul_unitRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.diagonal_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.differentiableAt_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.differentiableAt_smallPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.dim_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.dim_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.dim_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.earlier_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeDenominator_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeDenominator_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain_lt_of_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain_test_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain_test_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain_test_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeGain_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeLog_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeLog_neg_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeLog_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeLog_pos_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edgeSlope_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edge_three_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.edge_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.entry_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.eq_of_gain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.eq_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.eq_smallPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.eq_zero_of_trace_mul_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.eventually_contGood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.eventually_joinedIn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork_maxRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_bernoulliMaskFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_channel_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_channels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_consFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_cos_sin_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_curve_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_diagonalizing_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_edgeLog_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_edge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_eigen_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_eigen_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_eigen_of_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_eventually_testBit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_familyData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_headFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_increase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_isAllocation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_isPathPeak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_isRepair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_isRepairStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_isSpectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_isoFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_isoFrame_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_isoFrame_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_isotropic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_layer_allocation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_linked_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_local_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_maskFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_next_eigenvector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_notMem_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_not_improvable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_orthonormalBasis_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_perm_zero_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_rotation_angle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_section_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_split_increase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_uniform_tuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_unitDiag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.exists_zeroDiag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.eyeMatrix_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.eyeMatrix_row_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.eyeMatrix_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.eyeTuple_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.factors_of_isLive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.factors_weightsOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.familyScale_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.fderiv_gain_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.finite_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.finite_separatingBarriers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.finrank_orthogonal_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.form_eq_zero_of_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.form_le_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.form_ne_zero_of_nondegenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.form_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.frameMatrix_rowFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.frame_product_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.frequently_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.frequently_isLive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.fullGram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gain_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gain_le_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gain_le_of_test_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gain_lt_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gain_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gain_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gain_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.givens_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gramRoot_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gramRoot_mul_of_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gramRoot_mul_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gramRoot_mul_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gramRoot_posSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gramRoot_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gram_apply_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gram_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gram_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gram_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.gram_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_allocation_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_allocation_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_edgeGain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_log_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_log_gain_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_partial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_smallPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasDerivAt_trace_rotIn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasLocalSections_of_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasMoments_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hasSection_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.headFrame_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hidden0_eyeTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.hidden1_eyeTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.iIndepFun_curry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.images_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.improvable_of_channel_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.improvable_of_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.improvable_of_deriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.improvable_of_gain_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.inner_coe_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.inner_planeRot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.inputGram_eigen_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.inputGram_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isAllocation_allocation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isAllocation_equal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isAllocation_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isAllocation_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isBernoulliMaskFamily_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isBernoulliMaskFamily_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isClosed_gainAbove' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isClosed_unitRowTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isCompact_unitRowTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isLive_eye' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isLive_eyeTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isLive_onesTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isLive_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isLive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isLive_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isMaskFamily_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isMaskFamily_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isPathPeak_refl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isPathPeak_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isProbabilityMeasure_bernoulliLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isRepairStep_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isRepairStep_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isRepair_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isRepair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isRepair_zero_eye' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isSymmetric_toEuclideanLin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isUnit_covarianceRoot_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isUnit_diagonal_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isUnit_gramRoot_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isUnit_scaledRoot_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isZeroUnit_cast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isZeroUnit_hidden' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isZeroUnit_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isZeroUnit_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isoFrame_consFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isoFrame_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.isotropic_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_orthonormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_scales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_uniformFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_unitRowTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedIn_unitWeights_of_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedModSymm_equivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedModSymm_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedModSymm_iff_of_repair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedModSymm_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joinedModSymm_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joined_of_barriers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joined_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joined_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.joined_same_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.kyFanBound_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.later_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.layer_allocation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.le_dim_of_le_maxRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.linked_of_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.linked_of_form_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.linked_of_head_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.linked_of_meets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.linked_of_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.linked_of_pos_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.linked_three_degenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.linked_three_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_eye' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_eyeTuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_eye_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_smul_output' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_unitWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_weightsOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.loss_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedPrefix_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedPrefix_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedPrefix_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedPrefix_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedPrefix_succ_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct_congr_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct_congr_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maskedProduct_zeros' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.meanPrefix_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.meanPrefix_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.mem_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.mem_uniformFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.movedTuple_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.movedTuple_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.moved_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.moved_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.moved_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.mul_diagonal_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.mul_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.mul_row_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.network_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.network_not_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.no_split_of_not_improvable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.nodeFrame_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.nodeMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.nodeMatrix_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.nodeMatrix_orth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.nonempty_layers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.normalizeTuple_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.normalizeTuple_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.normalized0_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.normalized0_eyeTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.normalized1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.normalized1_eyeTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight_act' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight_eye' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.normalizedWeight_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.not_isZeroUnit_of_isLive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.not_testBit_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.one_le_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.orthonormal_consFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.orthonormal_planeRot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.orthonormal_signFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.output_eyeTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.partial_eq_of_not_improvable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.planeRot_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.planeRot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.posRoot_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.posRoot_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.posRoot_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.pricePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.price_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.price_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.price_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.prod_lt_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.product_eyeTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraphInclusion_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraphInclusion_not_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankGraph_not_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss_le_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss_mono_of_strictness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss_test_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss_test_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rank_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.reachable_of_barriers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rest_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.restrictForm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.root1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.root1_eyeTuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rootStep_smul_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.root_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.root_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.root_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.root_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.root_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rotIn_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rotIn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rotated_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rotated_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rotation_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm_diagonal_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm_smul_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sInf_image_of_isMinOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.scalar_on_eigenspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.scale_mul_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.scaledRoot_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.scaledRoot_mul_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.scaledRoot_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.secondMoment_act' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.secondMoment_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.shift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signFrame_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signFrame_signFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix_mul_signedPermMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix_mul_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signedPermMatrix_transpose_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signedPerm_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signedPerm_conj_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.signedPerm_one_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.singularValue_unitRows_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.slope_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.smallPart_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.smallPart_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.smallSlope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.smul_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector_eye' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector_eyeTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector_onesTuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.spectrumRow_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.spectrumRow_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sq_singularValue_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sqrt_smul_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.squaredSingular_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.squaredSingular_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.squaredSingular_mul_orth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.squaredSingular_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.squaredSingular_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.squaredSingular_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.stationary_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.strictAntiOn_edgeGain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.strictMonoOn_allocation_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.strict_of_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.strictness_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.strictness_exactNetwork' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.strictness_lt_one_of_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.strictness_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.strictness_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.strictness_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sublevelInclusion_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sublevelInclusion_not_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.suffix_mul_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_eq_of_not_improvable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_headList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_mul_le_of_partial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_mul_le_sum_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_one_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_spectrumRow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_sq_col_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_sq_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_sq_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_sq_row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_sq_row_le_of_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_sq_unitRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.sum_uniformRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix_orth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix_orth'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.symmetryMatrix_trivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testBit_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testBit_eye' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testBit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testBit_iff_of_joinedIn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testBit_iff_of_joinedModSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testBit_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testBit_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testBit_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testBit_smul_output' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testBit_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testMargin_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testMargin_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testNetwork_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testNetwork_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.testNetwork_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.toLp_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.topSum_eq_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.topSum_le_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.topSum_le_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.topSum_le_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.topSum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.traceZero_of_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.trace_form_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.trace_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.trace_image_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.trace_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.trace_rotIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.trace_rotIn_of_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.trace_self_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.transferPrefix_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.transferPrefix_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.transferSuffix_castSucc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.transferSuffix_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.transferSuffix_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.transfer_mul_of_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.transfer_mul_orth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.tupleGain_eq_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.tupleGain_le_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.tupleGain_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.tupleGain_rotated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.tupleGain_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.turn_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.turn_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.twoValued_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily_eye' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.uniformRow_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.uniformTuple_eye_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.uniformTuple_ones_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.uniform_of_not_improvable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unimodal_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unimodal_edgeLog' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unitDiag_gram_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unitDiag_gram_rect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unitDiag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unitDiag_joined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows_diagonal_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows_smul_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.unit_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.vertex_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.weightsOf_output' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactDropoutLossBarriersBetweenArbitraryDeep.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

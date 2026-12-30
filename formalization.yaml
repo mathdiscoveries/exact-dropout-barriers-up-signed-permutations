@@ -1,0 +1,523 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Exact dropout barriers up to signed permutations"
+  description: "A real deep linear network with L≥2 hidden layers of widths n_j≥2 learns the identity map of ℝ^d, d≥2, under random masks of its hidden units. The masks of different layers are independent, and the entries within layer j are pairwise uncorrelated with mean one and variance a_j>0. R is the expected squared Frobenius error. For any two weight tuples W and W′, the package determines the least maximum of R along a continuous path from W to a hidden signed permutation of W′. It is attained, and it is the largest of R(W), R(W′) and those explicit barriers H_k, 2≤k≤min(d,n_1,…,n_L), with ∑_j a_j/(2n_j/k+a_j)<1 whose singular value tests differ after any sequential repair of zero hidden rows. The package also describes the components of every sublevel set modulo hidden signed permutations by a graph on the ranks, and determines the least maximum of R along paths between two explicit families of different rank. Lean proves all 10 compared statements without an external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/exact-dropout-barriers-up-signed-permutations"
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler B. Hughes
+classification:
+  arxiv:
+  - cs.LG
+  - math.OC
+  - math.CA
+  msc2020:
+  - 68T07
+  - 15A18
+  - 42C15
+  - 54D05
+sources:
+- title: "Exact dropout barriers up to signed permutations"
+  authors:
+  - "Tyler B. Hughes"
+  id: "https://doi.org/10.5281/zenodo.25805947"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25805947"
+  relationship: formalizes
+  author_endorsement: participated
+  note: "The written statement and proof. sources/lean-proof.md compares the written proof with the Lean proof. Companion page: https://mathdiscoveries.org/results/exact-dropout-barriers-up-signed-permutations."
+- title: "The exponent at which Schatten-norm steepest descent on deep linear networks attains its speed limit"
+  authors:
+  - "Tyler B. Hughes"
+  id: "unpublished-companion:schatten-p-deep-linear-critical-exponents-2l-prove"
+  type: paper
+  location: "Not public yet. Inequality (0.1) of its written proof"
+  relationship: independently-proves
+  author_endorsement: participated
+  note: "A companion work of ours, not public yet. Its inequality (0.1), which it derives from Horn's inequality, bounds a Schatten norm of a product of matrices by the ordered singular values of the factors. Its squared Frobenius case says that the sum of the squared singular values of the product is at most the sum over i of the products of the i-th squared singular values of the factors. tupleGain_le_sum proves this case for the factors (A_j A_jᵀ + a_j I)^(-1/2) A_j, by Ky Fan's inequality and induction over the layers."
+- title: "Exact rank-one trapping from small starts in deep linear networks with weak or strong dropout"
+  authors:
+  - "Tyler B. Hughes"
+  id: "unpublished-companion:deep-dropout-small-initialization-rank-one-trapp-prove"
+  type: paper
+  location: "Not public yet. The remarks on the rank-one loss"
+  relationship: independently-proves
+  author_endorsement: participated
+  note: "A companion work of ours, not public yet. It studies gradient flow. For the identity target and n_j ≥ d it also gives the rank-one loss d − ∏ n_j/(n_j + a_j), and it says that this is not the minimum if rank two has a smaller loss. rank_levels proves the loss and the rank of the families for all ranks 1 ≤ r ≤ min(d, n_1, …, n_L) and all widths n_j ≥ 2, by its own computation. The results on gradient flow are not part of this package."
+- title: "Rank-one trapping outside stretched-exponentially short scale intervals for all positive dropout rates"
+  authors:
+  - "Tyler B. Hughes"
+  id: "unpublished-companion:deep-dropout-small-initialization-rank-one-trapp-synthesis"
+  type: paper
+  location: "Not public yet. The remarks on the rank-one loss"
+  relationship: independently-proves
+  author_endorsement: participated
+  note: "A companion work of ours, not public yet. It studies gradient flow for all positive dropout rates and gives the same rank-one loss for the identity target and n_j ≥ d. rank_levels proves this loss as the case r = 1. The results on gradient flow are not part of this package."
+- title: "The exact range of singular-value jumps at a prescribed rank transition in deep linear dropout"
+  authors:
+  - "Tyler B. Hughes"
+  id: "unpublished-companion:deep-dropout-sharp-singular-value-at-rank-entry-synthesis"
+  type: paper
+  location: "Not public yet. The case of the identity target"
+  relationship: independently-proves
+  author_endorsement: participated
+  note: "A companion work of ours, not public yet. For equal widths n_j = m ≥ d and one common variance it proves, among other results for invertible targets, that the loss has a global minimum. For the identity target components_meet_uniform_families proves this for all widths n_j ≥ 2 and all variances a_j > 0, by another argument. The range of the singular-value jumps is not part of this package."
+- title: "Local minima of deep linear dropout can skip only the next-to-largest rank"
+  authors:
+  - "Tyler B. Hughes"
+  id: "unpublished-companion:deep-dropout-local-minima-allocation-law-synthesis"
+  type: paper
+  location: "Not public yet. The case of the identity target"
+  relationship: independently-proves
+  author_endorsement: participated
+  note: "A companion work of ours, not public yet. It classifies the local minima for variances a_j = n_j/B with a common budget B, and it shows that the tuples of E_r are local minima of rank r for r = 1 and for r ≥ 2 with B > r(L − 1)/2. For such variances that condition is B_r < 1 of this package. rank_levels and barrier_heights prove the loss, the rank and the strict barrier under B_r < 1 for all variances a_j > 0, by another argument. No statement about local minima is formalized here."
+- title: "Stable recovery of the target spectrum from optimal rank transitions in deep linear dropout"
+  authors:
+  - "Tyler B. Hughes"
+  id: "unpublished-companion:deep-dropout-independent-layer-rank-staircase-synthesis"
+  type: paper
+  location: "Not public yet. The case of the identity target"
+  relationship: independently-proves
+  author_endorsement: participated
+  note: "A companion work of ours, not public yet. For n_j ≥ d and independent variances it proves that the loss has a global minimum, and it describes the ranks of the minimizers along a schedule of variances. components_meet_uniform_families proves by another argument that the minimum exists and that it is the least of the losses R_r, for the identity target. The transitions along a schedule are not part of this package."
+- title: "An Introduction to Semialgebraic Geometry"
+  authors:
+  - "Michel Coste"
+  id: "https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf"
+  type: paper
+  location: "Theorems 2.3 and 3.12"
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: "The written proof uses its Theorems 2.3 and 3.12, on projections and triangulations of semialgebraic sets, to turn connectedness into paths. The Lean proof does not use them. It builds the paths, with allLinked and exists_lift for the orthogonal factors, and with exists_not_improvable for the ascent of the gain."
+- title: "On a Theorem of Weyl Concerning Eigenvalues of Linear Transformations I"
+  authors:
+  - "Ky Fan"
+  id: "https://doi.org/10.1073/pnas.35.11.652"
+  type: paper
+  location: "Proceedings of the National Academy of Sciences 35 (1949)"
+  relationship: independently-proves
+  author_endorsement: n/a
+  note: "The maximum principle for the sum of the q largest eigenvalues. IsSpectrum.trace_le and IsSpectrum.exists_trace_eq prove it for a real matrix AᵀA. Lean uses it for the bound tupleGain_le_sum and for the continuity of the squared singular values."
+- title: "Doubly Stochastic Matrices and the Diagonal of a Rotation Matrix"
+  authors:
+  - "Alfred Horn"
+  id: "https://doi.org/10.2307/2372705"
+  type: paper
+  location: "American Journal of Mathematics 76 (1954)"
+  relationship: independently-proves
+  author_endorsement: n/a
+  note: "Characterizes the diagonals of real symmetric matrices with given eigenvalues. exists_zeroDiag proves only the case of the zero diagonal for eigenvalues with sum zero, by induction on the dimension. A shift by the identity gives the case of a constant diagonal, which the families E_r need."
+- title: "Connectivity and Irreducibility of Algebraic Varieties of Finite Unit Norm Tight Frames"
+  authors:
+  - "Jameson Cahill"
+  - "Dustin G. Mixon"
+  - "Nate Strawn"
+  id: "https://doi.org/10.1137/16M1068773"
+  type: paper
+  location: "Theorem 1.2"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Theorem 1.2: for d ≥ 2 and N ≥ d + 2, the space of N unit vectors in ℝ^d that form a tight frame is path connected. Such frames are the single factors F_j of the families E_r. This package neither uses nor proves the theorem. joinedIn_uniformFamily joins two tuples of E_r only after a hidden signed permutation of the second."
+- title: "Constructing finite frames of a given spectrum and set of lengths"
+  authors:
+  - "Jameson Cahill"
+  - "Matthew Fickus"
+  - "Dustin G. Mixon"
+  - "Miriam J. Poteet"
+  - "Nathaniel K. Strawn"
+  id: "https://arxiv.org/abs/1106.0921"
+  type: paper
+  location: "arXiv:1106.0921"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "An explicit construction of all frames whose frame operator has a given spectrum and whose vectors have given lengths. It does not treat paths or losses."
+- title: "On Dropout and Nuclear Norm Regularization"
+  authors:
+  - "Poorya Mianjy"
+  - "Raman Arora"
+  id: "https://arxiv.org/abs/1905.11887"
+  type: paper
+  location: "Theorems 2.6 and 2.7"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Relates the regularizer of dropout in deep linear networks to a convex envelope, and describes the global optimum under an eigengap condition. The identity target does not meet that condition at finite positive regularization. The work does not treat paths or barriers."
+- title: "On the Implicit Bias of Dropout"
+  authors:
+  - "Poorya Mianjy"
+  - "Raman Arora"
+  - "Rene Vidal"
+  id: "https://arxiv.org/abs/1806.09777"
+  type: paper
+  location: "arXiv:1806.09777"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "The landscape of dropout for linear networks with one hidden layer. This package needs at least two hidden layers."
+- title: "Algorithmic Heuristics in Deep Learning: Regularization and Robustness"
+  authors:
+  - "Poorya Mianjy"
+  id: "https://www.cs.jhu.edu/~raman/Publications_files/poorya_thesis.pdf"
+  type: paper
+  location: "Doctoral thesis, Johns Hopkins University (2022)"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Conditions under which the regularizer of dropout is a trace norm penalty."
+- title: "Exact Solutions of a Deep Linear Network"
+  authors:
+  - "Liu Ziyin"
+  - "Botao Li"
+  - "Xiangming Meng"
+  id: "https://arxiv.org/abs/2202.04777"
+  type: paper
+  location: "arXiv:2202.04777"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Global minima of deep linear networks with weight decay and stochastic neurons for a label of dimension one."
+- title: "Dropout: Explicit Forms and Capacity Control"
+  authors:
+  - "Raman Arora"
+  - "Peter Bartlett"
+  - "Poorya Mianjy"
+  - "Nathan Srebro"
+  id: "https://arxiv.org/abs/2003.03397"
+  type: paper
+  location: "arXiv:2003.03397"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "The regularizer of dropout in matrix completion and in deep networks, and generalization bounds."
+- title: "Dropout as a Low-Rank Regularizer for Matrix Factorization"
+  authors:
+  - "Jacopo Cavazza"
+  - "Pietro Morerio"
+  - "Benjamin Haeffele"
+  - "Connor Lane"
+  - "Vittorio Murino"
+  - "Rene Vidal"
+  id: "https://arxiv.org/abs/1710.05092"
+  type: paper
+  location: "arXiv:1710.05092"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Dropout in the factorization of a matrix into two factors."
+- title: "On the Regularization Properties of Structured Dropout"
+  authors:
+  - "Ambar Pal"
+  - "Connor Lane"
+  - "René Vidal"
+  - "Benjamin D. Haeffele"
+  id: "https://arxiv.org/abs/1910.14186"
+  type: paper
+  location: "arXiv:1910.14186"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Structured dropout in linear networks with one hidden layer."
+- title: "Asymptotic convergence rate of Dropout on shallow linear neural networks"
+  authors:
+  - "Albert Senen-Cerda"
+  - "Jaron Sanders"
+  id: "https://arxiv.org/abs/2012.01978"
+  type: paper
+  location: "arXiv:2012.01978"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "The rate of convergence of gradient flow with dropout on shallow linear networks."
+- title: "Explaining Landscape Connectivity of Low-cost Solutions for Multilayer Nets"
+  authors:
+  - "Rohith Kuditipudi"
+  - "Xiang Wang"
+  - "Holden Lee"
+  - "Yi Zhang"
+  - "Zhiyuan Li"
+  - "Wei Hu"
+  - "Sanjeev Arora"
+  - "Rong Ge"
+  id: "https://arxiv.org/abs/1906.06247"
+  type: paper
+  location: "arXiv:1906.06247"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Low-cost paths between solutions that are stable under dropout or noise. No such stability is assumed here."
+- title: "On Connected Sublevel Sets in Deep Learning"
+  authors:
+  - "Quynh Nguyen"
+  id: "https://arxiv.org/abs/1901.07417"
+  type: paper
+  location: "arXiv:1901.07417"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Connected sublevel sets of over-parameterized networks with piecewise linear activations."
+- title: "A Complete Loss Landscape Analysis of Regularized Deep Matrix Factorization"
+  authors:
+  - "Po Chen"
+  - "Rujun Jiang"
+  - "Peng Wang"
+  id: "https://arxiv.org/abs/2506.20344"
+  type: paper
+  location: "arXiv:2506.20344"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "The critical points of deep matrix factorization with a penalty on the squared norms of the single weights, not with dropout."
+- title: "The loss landscape of deep linear neural networks: a second-order analysis"
+  authors:
+  - "El Mehdi Achour"
+  - "François Malgouyres"
+  - "Sébastien Gerchinovitz"
+  id: "https://arxiv.org/abs/2107.13289"
+  type: paper
+  location: "arXiv:2107.13289"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "The critical points of deep linear networks with the square loss and without masks."
+- title: "Pure and Spurious Critical Points: a Geometric Study of Linear Networks"
+  authors:
+  - "Matthew Trager"
+  - "Kathlén Kohn"
+  - "Joan Bruna"
+  id: "https://arxiv.org/abs/1910.01671"
+  type: paper
+  location: "arXiv:1910.01671"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Critical points of linear networks and the geometry of the maps that they express, without masks."
+- title: "Loss Landscapes of Regularized Linear Autoencoders"
+  authors:
+  - "Daniel Kunin"
+  - "Jonathan M. Bloom"
+  - "Aleksandrina Goeva"
+  - "Cotton Seed"
+  id: "https://arxiv.org/abs/1901.08168"
+  type: paper
+  location: "arXiv:1901.08168"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "The critical points of linear autoencoders with a penalty on the squared norms of the weights."
+- title: "Cascading Through the Hierarchy: Regularizer-Induced Feature Detection as Phase Transitions in Deep Linear Neural Networks"
+  authors:
+  - "Björn Ladewig"
+  - "Ibrahim Talha Ersoy"
+  - "Karoline Wiesner"
+  id: "https://arxiv.org/abs/2608.06597"
+  type: paper
+  location: "arXiv:2608.06597"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Phase transitions of deep linear networks as a penalty on the weights changes."
+- title: "Landau theory of regularized neural networks: critical exponents and initialization"
+  authors:
+  - "Joydeep Chakravarty"
+  - "Diksha Jain"
+  - "Ioanna Kourkoulou"
+  - "Alexander Maloney"
+  id: "https://arxiv.org/abs/2612.27377"
+  type: paper
+  location: "arXiv:2612.27377"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Phase transitions of regularized networks. It states no peak losses of paths."
+- title: "Zeroth, first, and second-order phase transitions in deep neural networks"
+  authors:
+  - "Liu Ziyin"
+  - "Masahito Ueda"
+  id: "https://doi.org/10.1103/PhysRevResearch.5.043243"
+  type: paper
+  location: "Physical Review Research 5 (2023)"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Phase transitions from the competition of prediction error and model complexity."
+- title: "Git Re-Basin: Merging Models modulo Permutation Symmetries"
+  authors:
+  - "Samuel K. Ainsworth"
+  - "Jonathan Hayase"
+  - "Siddhartha Srinivasa"
+  id: "https://arxiv.org/abs/2209.04836"
+  type: paper
+  location: "arXiv:2209.04836"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Algorithms that permute the units of one model to match another. Here all hidden signed permutations are allowed, and the paths are arbitrary."
+- title: "Evaluating Loss Landscapes from a Topology Perspective"
+  authors:
+  - "Tiankai Xie"
+  - "Caleb Geniesse"
+  - "Jiaqing Chen"
+  - "Yaoqing Yang"
+  - "Dmitriy Morozov"
+  - "Michael W. Mahoney"
+  - "Ross Maciejewski"
+  - "Gunther H. Weber"
+  id: "https://arxiv.org/abs/2411.09807"
+  type: paper
+  location: "arXiv:2411.09807"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Topological summaries of computed loss landscapes."
+- title: "LossLens: Diagnostics for Machine Learning through Loss Landscape Visual Analytics"
+  authors:
+  - "Tiankai Xie"
+  - "Jiaqing Chen"
+  - "Yaoqing Yang"
+  - "Caleb Geniesse"
+  - "Ge Shi"
+  - "Ajinkya Chaudhari"
+  - "John Kevin Cava"
+  - "Michael W. Mahoney"
+  - "Talita Perciano"
+  - "Gunther H. Weber"
+  - "Ross Maciejewski"
+  id: "https://arxiv.org/abs/2412.13321"
+  type: paper
+  location: "arXiv:2412.13321"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "A visual tool for loss landscapes."
+- title: "Noise-Driven Escape from Metastable Phases explains Grokking in Deep Neural Networks"
+  authors:
+  - "Ibrahim Talha Ersoy"
+  - "Karoline Wiesner"
+  id: "https://arxiv.org/abs/2606.17120"
+  type: paper
+  location: "arXiv:2606.17120"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Deep linear networks with weight decay instead of dropout. With whitened inputs, balanced weights and singular vectors fixed in alignment with the data, the reduced loss separates by singular value. Ersoy and Wiesner evaluate a rank barrier numerically along one such value."
+- title: "The Thalweg and the Loss Landscape of Deep Linear Networks without Hessians"
+  authors:
+  - "Antoine Lejay"
+  - "Lionel Lenotre"
+  - "Saïd Toubra"
+  id: "https://arxiv.org/abs/2611.26671"
+  type: paper
+  location: "arXiv:2611.26671"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "For the square loss without masks, every critical point is connected to a global minimizer by a path on which the loss does not increase."
+- title: "Symplectic Geometry and Connectivity of Spaces of Frames"
+  authors:
+  - "Tom Needham"
+  - "Clayton Shonkwiler"
+  id: "https://arxiv.org/abs/1804.05899"
+  type: paper
+  location: "arXiv:1804.05899"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Spaces of complex frames with given norms and frame operator are connected. This package treats real matrices and allows a hidden signed permutation."
+- title: "Connectivity Properties of the Schur-Horn Map for Real Grassmannians"
+  authors:
+  - "Augustin-Liviu Mare"
+  id: "https://arxiv.org/abs/2309.11596"
+  type: paper
+  location: "arXiv:2309.11596"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "A criterion for connected sets of real projections with a given diagonal."
+- title: "Flag Manifolds, Spaces of Frames, and Connectedness Properties"
+  authors:
+  - "Augustin-Liviu Mare"
+  id: "https://arxiv.org/abs/2609.17203"
+  type: paper
+  location: "arXiv:2609.17203"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Path-connected spaces of real frames for some frame operators with multiplicities."
+- title: "Path Lifting for the Schur–Horn Map"
+  authors:
+  - "Tin-Yau Tam"
+  id: "https://arxiv.org/abs/2612.03004"
+  type: paper
+  location: "arXiv:2612.03004"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Lifts continuous semialgebraic paths of feasible diagonals to unitary matrices with prescribed endpoints. It has no loss and no gain threshold."
+- title: "Landscape Connectivity and Dropout Stability of SGD Solutions for Over-parameterized Neural Networks"
+  authors:
+  - "Alexander Shevchenko"
+  - "Marco Mondelli"
+  id: "https://arxiv.org/abs/1912.10095"
+  type: paper
+  location: "arXiv:1912.10095"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Low-loss paths between solutions that are stable under dropout. The loss there has no masks."
+- title: "Understanding Mode Connectivity via Parameter Space Symmetry"
+  authors:
+  - "Bo Zhao"
+  - "Nima Dehmamy"
+  - "Robin Walters"
+  - "Rose Yu"
+  id: "https://arxiv.org/abs/2505.23681"
+  type: paper
+  location: "arXiv:2505.23681"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Counts the components of the set of minimizers of linear networks and connects them by symmetries."
+lean:
+  version: leanprover/lean4:v4.35.0
+  mathlib_version: v4.35.0
+  target: ExactDropoutLossBarriersBetweenArbitraryDeep
+  challenge_file: Challenge.lean
+  solution_file: Solution.lean
+  comparator_config: comparator.json
+  verify_file: ExactDropoutLossBarriersBetweenArbitraryDeep/Verify.lean
+  sanity_file: ExactDropoutLossBarriersBetweenArbitraryDeep/Sanity.lean
+verification:
+  status: verified
+  compared_theorems: 10
+  exact_claims: 12
+  total_claims: 12
+  claims_counted_in: "ExactDropoutLossBarriersBetweenArbitraryDeep/receipt.json"
+  main_claims: 8
+  sorry_count: 0
+  native_decide_count: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  human_refereed: false
+  disclosure: Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+related_formalizations: []
+status:
+  scope: All 10 compared statements under their stated hypotheses. They cover every claim of sources/target.md. BARRIERS.md lists what is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: Lean 4 and Mathlib
+    tool_setup: An AI system wrote the Lean statements and proofs. Lean checks the proofs and reports the axioms of the declarations that Verify.lean names.
+    prompting_notes: Write the formal statements from the written claims, then prove them and compare the Lean proof with the written proof.
+  spend_usd: not tracked
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+fidelity:
+  divergences: No statement is weakened. The Lean proof replaces several steps of the written proof, among them the facts on semialgebraic sets, the alignment lemma for orthogonal matrices and the fibers of the spectra map. sources/lean-proof.md lists every step.
+review:
+  status: unchecked
+  reviewers: []
+alignment:
+  namespace: ExactDropoutLossBarriersBetweenArbitraryDeep
+  theorems:
+  - name: endpoint_barrier_formula
+    informal: "For masks with the moment conditions and any weight tuples W and W′ with repairs V and V′: let M be the largest of R(W), R(W′) and the barriers H_k with 2 ≤ k ≤ D and B_k < 1 whose tests have different outcomes at V and V′. Then M is the least level h for which some continuous path from W to a hidden signed permutation of W′ stays in {R ≤ h}. M equals the height H(W, W′), the infimum of the maxima of R along such paths, and some such path has the maximum M."
+  - name: bernoulli_masks
+    informal: "If all entries of all masks are independent, and an entry of layer j is 1 + a_j with probability 1/(1 + a_j) and 0 with probability a_j/(1 + a_j), then the masks satisfy the moment conditions."
+  - name: repair_facts
+    informal: "For masks with the moment conditions: every weight tuple W has a repair. Every repair of W is live and has the same loss as W, and if W is live, every repair of W is W itself."
+  - name: test_independent_of_repair
+    informal: "For masks with the moment conditions, 2 ≤ k ≤ D, B_k < 1 and a weight tuple W with R(W) < H_k: at no repair of W is there equality in the test at k, and the test has the same outcome at any two repairs of W."
+  - name: rank_levels
+    informal: "For masks with the moment conditions and 1 ≤ r ≤ D: the family E_r is nonempty, and each of its tuples has loss R_r and an unmasked product of rank r."
+  - name: barrier_heights
+    informal: "For 2 ≤ k ≤ D: for each z in [0, 1] the equations for (b, t) have exactly one solution. G_k has exactly one minimizer on [0, 1]. If B_k < 1, the minimizer is z_k, the only z in (0, 1) with f(t) = z f(b), and H_k > max(R_{k−1}, R_k). If B_k ≥ 1, the minimizer is 1, and H_k = R_k > R_{k−1}."
+  - name: sublevel_classification
+    informal: "For masks with the moment conditions and every real h: being joined in {R ≤ h} up to a hidden signed permutation is an equivalence relation on {R ≤ h}. There are bijections, one for each h, from the components of the rank graph at level h to the classes of this relation. They send the component of a vertex r to the class that contains E_r, and they commute with the maps induced by inclusion for h ≤ h′."
+  - name: components_meet_uniform_families
+    informal: "For masks with the moment conditions: every W with R(W) ≤ h is joined in {R ≤ h}, by a path and without a symmetry, to a tuple of some E_r with 1 ≤ r ≤ D. The loss has a minimum over all weights, and it is the least of R_1, …, R_D."
+  - name: free_endpoint_law
+    informal: "For masks with the moment conditions and 1 ≤ r < q ≤ D: among the paths from a tuple of E_q to a tuple of E_r there is one with the least maximum of R, and this least maximum is the largest H_k with r < k ≤ q. No symmetry is used."
+  - name: exact_instance
+    informal: "For masks with the moment conditions, L = 2, d = n_1 = n_2 = 4 and a_1 = a_2 = 2: take any tuple of E_4 and any tuple of E_1, and multiply the output weight of each by 9/10. Both results have loss 89/25, and the height between them is 57/16. The least maximum of R along a path from a tuple of E_4 to a tuple of E_1 is also 57/16."

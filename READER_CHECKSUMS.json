@@ -1,0 +1,62 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "ed45cdcb4f9c4fb11c47431b72b3a023ed727b0f187add11764c07be0b22ead7",
+      "source_lines": 164,
+      "reader_sha256": "55ebf1568f1927936ea25b9471043611673fde4cabb48345564ce0e5fe34971f",
+      "reader_lines": 209,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "df31e3ec7c4b788feb135437ba5628ab9d4c691b856bc232d04d6e4460016aa6",
+      "source_lines": 10,
+      "reader_sha256": "ac4d86000959101b9c7ab8ac057e13aff26f222fe5dc95c684a2a8cd1235f932",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ExactDropoutLossBarriersBetweenArbitraryDeep/fidelity-packet-record.json",
+      "source_sha256": "ce68310eda9612aedb4cf3f6121c4f6f24d7d90a7069ef82cc4c3fd9dec3d1a6",
+      "source_lines": 213,
+      "reader_sha256": "0376c9b194df0f6e94e8527245b7df708c03e0cadd0f4c83bec478b754e1ae82",
+      "reader_lines": 208,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ExactDropoutLossBarriersBetweenArbitraryDeep/fidelity.json",
+      "source_sha256": "d92db4b7a163aaeeb40c4b9d0446a2d70b64d869d902e25ff4397b3d0b6e972b",
+      "source_lines": 718,
+      "reader_sha256": "4b46626655d625257b5403a978ec7fbf5e7d28ff056194553a7c77cd9828914a",
+      "reader_lines": 700,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "ExactDropoutLossBarriersBetweenArbitraryDeep/receipt.json",
+      "source_sha256": "0e926c61c4dcf9e0fda0d232e49a68d06497681d7a811f515af3cdbd694ef4f9",
+      "source_lines": 7015,
+      "reader_sha256": "295efc5d9be20117a338a5022e67d2f5c1a9bf2a656cea5e5bbc4f511020187f",
+      "reader_lines": 6394,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "9b4314c53b656bc71733f981e14a6b2f087adece3d458ae223286be0bee44a99",
+      "source_lines": 108,
+      "reader_sha256": "a1452d5ed489f875b6bca9f2937142a44a9e048d881520ada8832567a126e593",
+      "reader_lines": 110,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "4b39ec5268b3558009341298a8aede1476d7cc9e3d846b3e8c9fbccb5f1bad42",
+      "source_lines": 523,
+      "reader_sha256": "0e053669b0fbcc274e9dcefb5a09e640197a62575193f8c5c2eb8929e3726af5",
+      "reader_lines": 523,
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
+    }
+  ]
+}

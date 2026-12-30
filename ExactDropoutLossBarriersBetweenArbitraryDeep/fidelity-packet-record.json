@@ -1,0 +1,208 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "7e5e3b04762ce7c7c5a51969c0ea0e0c52b705c017873a1062888e7bec2b560c",
+    "lake-manifest.json": "2ec3b07fd6c7e2b72d74c4ee1f0253563397a21a9d34c70ca6f42df835ccfa16",
+    "lakefile.toml": "2b4d89c834867de379295d3a32709615c8be32f2b2a69b2bbcaffefcee439246",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "b4579aa1439347710df89f74ac26f93d2ce1349535a8aadb5b1d7afce1eb2a0c",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.mk",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily.rec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.mk",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily.rec",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.allocation",
+        "details": [
+          "Classical.epsilon"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.criticalParameter",
+        "details": [
+          "Classical.epsilon"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.gain",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.loss",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.mergeHeight",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.price",
+        "details": [
+          "fderiv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.rankLoss",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.rowNorm",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.spectralVector",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.strictness",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExactDropoutLossBarriersBetweenArbitraryDeep.unitRows",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights": "∃ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (k : ℕ) (_ : 2 ≤ k) (_ : k ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N), True",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks": "∃ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (Ω : Type u) (inst : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsBernoulliMaskFamily N μ ξ), True",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families": "∃ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (Ω : Type u) (inst : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ), True",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula": "∃ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (Ω : Type u) (inst : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ) (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (W' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (V : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (V' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W' V'), True",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance": "∃ (Ω : Type u) (inst : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork.L) → Ω → Fin (ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork.n j) → ℝ) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork μ ξ) (V : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork) (V' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork) (_ : V ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork 4) (_ : V' ∈ ExactDropoutLossBarriersBetweenArbitraryDeep.uniformFamily ExactDropoutLossBarriersBetweenArbitraryDeep.exactNetwork 1), True",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law": "∃ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (Ω : Type u) (inst : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ) (r : ℕ) (q : ℕ) (_ : 1 ≤ r) (_ : r < q) (_ : q ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N), True",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels": "∃ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (Ω : Type u) (inst : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ) (r : ℕ) (_ : 1 ≤ r) (_ : r ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N), True",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts": "∃ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (Ω : Type u) (inst : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ) (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N), True",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification": "∃ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (Ω : Type u) (inst : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ), True",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair": "∃ (N : ExactDropoutLossBarriersBetweenArbitraryDeep.Network) (Ω : Type u) (inst : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (ξ : (j : Fin N.L) → Ω → Fin (N.n j) → ℝ) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsMaskFamily N μ ξ) (k : ℕ) (_ : 2 ≤ k) (_ : k ≤ ExactDropoutLossBarriersBetweenArbitraryDeep.maxRank N) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.strictness N k < 1) (W : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (V : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (V' : ExactDropoutLossBarriersBetweenArbitraryDeep.Weights N) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.loss N μ ξ W < ExactDropoutLossBarriersBetweenArbitraryDeep.barrier N k) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V) (_ : ExactDropoutLossBarriersBetweenArbitraryDeep.IsRepair N W V'), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.barrier_heights": "a70fc1c68f2d3304c40b4578257fbdad4fd3bfe12eb2409b877a257bfeb0c25c",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.bernoulli_masks": "cb7a28f563e06c9876e1b4463e1faa500e4a952d441ec09fd09287d0356f442d",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.components_meet_uniform_families": "afedb2f8174d109385f0539917822c1255d07882289bb4cfe2f17b62d154a0a0",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.endpoint_barrier_formula": "5d3d3cb25c2c631e89fee3848e591f889046f782736cae84d00e0f24269f8615",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.exact_instance": "55c46c2dfffbdcd8bb0d2485406e6326f986116dc8083f49eca2bc81131291e2",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.free_endpoint_law": "6be380a6ab8d983d52c1dd7c366eb1ac580c6dc78f1170f72c7069099991e6f5",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.rank_levels": "e7591d40b2a482d03b72b17e7405199563e18774b29f7dced0b6fa5ceba04d45",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.repair_facts": "10b49cf5e2c0881bb3727684b4c7c90b2ecaf730aa6ae90b440030716a5fd94e",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.sublevel_classification": "f63462666516fdd1568e426ea1ce7b5ba16f05124b2aab111bcf3c5006f7a5c0",
+      "ExactDropoutLossBarriersBetweenArbitraryDeep.test_independent_of_repair": "4670ac3a782c44f56b730aceb6680799755b7ff16700c2052c2ec2288490d983"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "ExactDropoutLossBarriersBetweenArbitraryDeep"
+}
