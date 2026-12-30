@@ -1,0 +1,190 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "exact identities",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gain at the third edge endpoint",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "height at two",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "allocation at two",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "height at four",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "endpoint loss",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "family gap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rescaled gap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "order",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hyperplane bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "unequal layers",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "BxFour": {
+      "auxiliary": false,
+      "key": "BxFour",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": null
+    },
+    "BxThree": {
+      "auxiliary": false,
+      "key": "BxThree",
+      "note": "",
+      "ratio": null,
+      "raw": "6/7",
+      "tex": "6/7",
+      "word": null
+    },
+    "BxTwo": {
+      "auxiliary": false,
+      "key": "BxTwo",
+      "note": "",
+      "ratio": null,
+      "raw": "2/3",
+      "tex": "2/3",
+      "word": null
+    },
+    "HFour": {
+      "auxiliary": false,
+      "key": "HFour",
+      "note": "",
+      "ratio": null,
+      "raw": "3.5556",
+      "tex": "3.5556",
+      "word": null
+    },
+    "HThree": {
+      "auxiliary": false,
+      "key": "HThree",
+      "note": "",
+      "ratio": null,
+      "raw": "3.5246",
+      "tex": "3.5246",
+      "word": null
+    },
+    "HTwo": {
+      "auxiliary": false,
+      "key": "HTwo",
+      "note": "",
+      "ratio": null,
+      "raw": "3.5625",
+      "tex": "3.5625",
+      "word": null
+    },
+    "RFour": {
+      "auxiliary": false,
+      "key": "RFour",
+      "note": "",
+      "ratio": null,
+      "raw": "3.5556",
+      "tex": "3.5556",
+      "word": null
+    },
+    "ROne": {
+      "auxiliary": false,
+      "key": "ROne",
+      "note": "",
+      "ratio": null,
+      "raw": "3.5556",
+      "tex": "3.5556",
+      "word": null
+    },
+    "RThree": {
+      "auxiliary": false,
+      "key": "RThree",
+      "note": "",
+      "ratio": null,
+      "raw": "3.5200",
+      "tex": "3.5200",
+      "word": null
+    },
+    "RTwo": {
+      "auxiliary": false,
+      "key": "RTwo",
+      "note": "",
+      "ratio": null,
+      "raw": "3.5000",
+      "tex": "3.5000",
+      "word": null
+    },
+    "RxFour": {
+      "auxiliary": false,
+      "key": "RxFour",
+      "note": "",
+      "ratio": null,
+      "raw": "32/9",
+      "tex": "32/9",
+      "word": null
+    },
+    "RxOne": {
+      "auxiliary": false,
+      "key": "RxOne",
+      "note": "",
+      "ratio": null,
+      "raw": "32/9",
+      "tex": "32/9",
+      "word": null
+    },
+    "RxThree": {
+      "auxiliary": false,
+      "key": "RxThree",
+      "note": "",
+      "ratio": null,
+      "raw": "88/25",
+      "tex": "88/25",
+      "word": null
+    },
+    "RxTwo": {
+      "auxiliary": false,
+      "key": "RxTwo",
+      "note": "",
+      "ratio": null,
+      "raw": "7/2",
+      "tex": "7/2",
+      "word": null
+    }
+  }
+}
